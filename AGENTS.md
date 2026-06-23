@@ -41,7 +41,15 @@ This repository is a shared scaffold for AI-first development with Claude Code a
 - Work on a story branch rather than directly on `main`.
 - Keep commits task-sized and easy to review.
 - Use fixup commits if helpful during implementation, then clean up before PR readiness if the story workflow calls for it.
+- Do not create a commit without explicit user approval.
 - Do not push directly to `main` or bypass review expectations.
+
+## Approval Gates
+
+- Do not create a commit without explicit user approval.
+- Before committing, pause and ask: `commit and ready to push?`
+- Do not draft, open, or finalize a pull request without explicit user approval.
+- Before preparing PR messaging or requesting PR creation, pause and ask: `ready to PR the commits on this branch?`
 
 ## Verification
 
@@ -67,6 +75,7 @@ This repository is a shared scaffold for AI-first development with Claude Code a
 - Make assumptions explicit when they could affect implementation.
 - Final summaries should include outcome, files changed, verification, and unresolved risks or follow-up items.
 - Prefer high-signal summaries over exhaustive narration.
+- Do not prepare PR messaging or PR-ready output as a final handoff until the user has approved moving to the PR step.
 
 ## Response Style
 
