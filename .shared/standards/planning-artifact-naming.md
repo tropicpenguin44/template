@@ -1,4 +1,4 @@
-﻿# Planning Artifact Naming
+# Planning Artifact Naming
 
 ## Purpose
 
@@ -10,8 +10,10 @@ Define the canonical naming scheme for planning, ADR, and review artifacts so ID
 - Sprints: `S1.1-{stub}.md`
 - User story folders: `U1.1.1/`
 - User story files: `U1.1.1/U1.1.1-{stub}.md`
-- Task folders: `U1.1.1/tasks/`
-- Tasks: `U1.1.1/tasks/T1.1.1.1-{stub}.md`
+- Workstream folders: `U1.1.1/5.1-{slug}/`
+- Tasks: `U1.1.1/5.1-{slug}/T1.1.1.1-{stub}.md`
+- Deliverables folders: `U1.1.1/deliverables/`
+- Deliverables: `U1.1.1/deliverables/D1-{stub}.md`
 - ADRs: `ADR-0001-{stub}.md`
 - Review report groups: `RR-0001-{stub}/`
 - Review report group summary: `RR-0001-{stub}/RR-0001-{stub}.md`
@@ -23,7 +25,9 @@ Define the canonical naming scheme for planning, ADR, and review artifacts so ID
 - Milestones increment as top-level sequence numbers: `M1`, `M2`, `M3`.
 - Sprints are scoped to a milestone: `S1.1`, `S1.2`, `S2.1`.
 - User stories are scoped to a sprint: `U1.1.1`, `U1.1.2`, `U1.2.1`.
+- Workstreams are scoped to a user story and may use decimal numbering such as `5.1`, `5.2`, and `6.1` when the team wants to align work packages to a broader milestone or implementation scheme.
 - Tasks are scoped to a user story: `T1.1.1.1`, `T1.1.1.2`, `T1.1.2.1`.
+- Deliverables are scoped to a user story: `D1`, `D2`, `D3`.
 - ADRs use a repo-wide zero-padded sequence: `ADR-0001`, `ADR-0002`.
 - Review report groups use a repo-wide zero-padded sequence: `RR-0001`, `RR-0002`.
 - Review tasks are scoped to a review report group: `RT-0001.1`, `RT-0001.2`.
@@ -66,11 +70,16 @@ Relative references are allowed only inside the active local scope.
 
 Outside the active scope, use the full absolute ID.
 
+## Deliverable Guidance
+
+- Use `deliverables/` for planning outcome artifacts produced by implementation and validation.
+- Deliverables should capture decisions made, evidence gathered, final outcomes, documented gaps, remaining risks, and recommended follow-up work.
+- If an acceptance criterion requires a written artifact, that criterion should name the expected repo path explicitly.
+- Durable system, setup, operational, or contributor guidance should not default to `deliverables/`; place it in the correct long-term repo documentation path and name that path in the acceptance criterion.
+
 ## Usage Guidance
 
 - Prefer absolute IDs in filenames, links, cross-document references, and automation metadata.
 - Relative references are shorthand for discussion, headings, tables, and current-scope notes.
 - Do not mix this scheme with generic IDs such as `STORY-001` or `TASK-011` in new durable artifacts.
 - When older artifacts exist with another scheme, do not silently rename them unless the migration is intentional and coordinated.
-
-

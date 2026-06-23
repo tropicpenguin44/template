@@ -29,6 +29,12 @@ Folder: `U1.1.1/`
 Filename: `U1.1.1/U1.1.1-{stub}.md`
 ADO Display Key: `US-1.1`
 
+## Workstream Structure
+
+- Numbered workstream folders:
+- Default deliverables path: `U1.1.1/deliverables/`
+- Durable docs expected outside `deliverables/`:
+
 ## Outcome
 
 - User story:
@@ -44,20 +50,30 @@ ADO Display Key: `US-1.1`
 
 ## Task Plan
 
-| Task ID | Task | Intended Commit | Owner | Status |
-| --- | --- | --- | --- | --- |
-| T1.1.1.1 |  | `feat: ...` |  | Planned |
+| Workstream | Task ID | Task | Intended Commit | Owner | Status |
+| --- | --- | --- | --- | --- | --- |
+| `5.1-{slug}` | T1.1.1.1 |  | `feat: ...` |  | Planned |
 
 ## Acceptance Criteria
 
 - [ ] Criterion 1
 - [ ] Criterion 2
 
+If a criterion requires a document, planning deliverable, runbook, inventory, review artifact, or other written output, name the exact expected path in that criterion.
+
 ## Verification Plan
 
 - Targeted checks:
 - Broader checks if shared behavior changes:
 - Manual validation:
+
+## Deliverables
+
+- Outcome artifacts expected in `deliverables/`:
+- Evidence to gather:
+- Decisions to record:
+- Remaining gaps or risks to document:
+- Recommended follow-up work to capture:
 
 ## Risks And Decisions
 

@@ -24,8 +24,8 @@ ado_sync_status: pending
 
 # Task Spec: <task-id> <short-title>
 
-Folder: `U1.1.1/tasks/`
-Filename: `U1.1.1/tasks/T1.1.1.1-{stub}.md`
+Folder: `U1.1.1/5.1-{slug}/`
+Filename: `U1.1.1/5.1-{slug}/T1.1.1.1-{stub}.md`
 ADO Display Key: `TK-1.1.1`
 
 ## Goal
@@ -43,6 +43,8 @@ ADO Display Key: `TK-1.1.1`
 - [ ] Criterion 1
 - [ ] Criterion 2
 
+If a criterion requires a written artifact, name the expected path explicitly. Planning outcome artifacts should default to `U1.1.1/deliverables/`, while durable system or operational guidance should name the correct long-term docs path instead.
+
 ## Implementation Notes
 
 - Existing code paths to extend:
@@ -58,5 +60,6 @@ ADO Display Key: `TK-1.1.1`
 ## Completion Notes
 
 - Commit message:
+- Deliverables updated:
 - Docs to update or intentionally skip:
 - Next recommended task:
