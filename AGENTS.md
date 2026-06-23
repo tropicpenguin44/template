@@ -68,6 +68,17 @@ This repository is a shared scaffold for AI-first development with Claude Code a
 - Final summaries should include outcome, files changed, verification, and unresolved risks or follow-up items.
 - Prefer high-signal summaries over exhaustive narration.
 
+## Response Style
+
+Write responses to be easy to read in one pass.
+
+- Prefer short paragraphs over long bullet-heavy dumps.
+- Use bullets only for key points, decisions, options, risks, or concrete next steps.
+- Do not use bullets for every minor detail.
+- Avoid overly fragmented responses that read like notes instead of explanations.
+- Summaries should be compact, high-signal, and grouped around the main outcome.
+- Only provide exhaustive breakdowns when the user explicitly asks for them.
+
 ## Safety
 
 - Do not run destructive commands without explicit user approval.
