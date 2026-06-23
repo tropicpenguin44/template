@@ -1,0 +1,73 @@
+---
+repo_key: U1.1.1
+ado_display_key: US-1.1
+title: <short-title>
+status: planned
+owner: <owner>
+ado_sync: enabled
+ado_work_item_type: User Story
+ado_area_path: <ado-project>\<ado-team>
+ado_iteration_path: <ado-project>\2026.12
+project_code:
+parent_project_id:
+ado_tags:
+  - planning
+start_date: 2026-06-15
+due_date: 2026-06-26
+story_points: 3
+ado_work_item_id:
+ado_work_item_url:
+ado_last_synced_at:
+ado_last_synced_revision:
+ado_last_synced_hash:
+ado_sync_status: pending
+---
+
+# Story Plan: <story-id> <short-title>
+
+Folder: `U1.1.1/`
+Filename: `U1.1.1/U1.1.1-{stub}.md`
+ADO Display Key: `US-1.1`
+
+## Outcome
+
+- User story:
+- Desired result:
+- Non-goals:
+
+## Scope
+
+- In scope:
+- Out of scope:
+- Touched areas:
+- Dependencies or blockers:
+
+## Task Plan
+
+| Task ID | Task | Intended Commit | Owner | Status |
+| --- | --- | --- | --- | --- |
+| T1.1.1.1 |  | `feat: ...` |  | Planned |
+
+## Acceptance Criteria
+
+- [ ] Criterion 1
+- [ ] Criterion 2
+
+## Verification Plan
+
+- Targeted checks:
+- Broader checks if shared behavior changes:
+- Manual validation:
+
+## Risks And Decisions
+
+- Risks:
+- Open questions:
+- ADR needed:
+
+## PR Readiness
+
+- Branch:
+- Reviewers:
+- Required docs updates:
+- Required ADR or doc links:

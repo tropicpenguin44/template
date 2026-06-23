@@ -1,0 +1,15 @@
+﻿<type>: <short summary>
+
+Goal:
+
+Scope:
+
+Verification:
+
+Docs:
+
+Review gates:
+- code-reviewer:
+- complexity-reviewer:
+
+Risks:

@@ -1,0 +1,62 @@
+---
+repo_key: T1.1.1.1
+ado_display_key: TK-1.1.1
+title: <short-title>
+status: planned
+owner: <owner>
+ado_sync: enabled
+ado_work_item_type: Task
+ado_area_path: <ado-project>\<ado-team>
+ado_iteration_path: <ado-project>\2026.12
+ado_parent_key: U1.1.1
+original_estimate_hours: 3
+remaining_work_hours: 2
+completed_work_hours: 1
+ado_tags:
+  - planning
+ado_work_item_id:
+ado_work_item_url:
+ado_last_synced_at:
+ado_last_synced_revision:
+ado_last_synced_hash:
+ado_sync_status: pending
+---
+
+# Task Spec: <task-id> <short-title>
+
+Folder: `U1.1.1/tasks/`
+Filename: `U1.1.1/tasks/T1.1.1.1-{stub}.md`
+ADO Display Key: `TK-1.1.1`
+
+## Goal
+
+- Outcome for this task:
+
+## Scope
+
+- In scope:
+- Out of scope:
+- Expected files or areas:
+
+## Acceptance Criteria
+
+- [ ] Criterion 1
+- [ ] Criterion 2
+
+## Implementation Notes
+
+- Existing code paths to extend:
+- Constraints or guardrails:
+- Follow-on impacts to include now:
+
+## Verification Plan
+
+- Smallest meaningful checks:
+- Additional checks if impact widens:
+- Manual validation:
+
+## Completion Notes
+
+- Commit message:
+- Docs to update or intentionally skip:
+- Next recommended task:
