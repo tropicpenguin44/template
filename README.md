@@ -7,6 +7,7 @@ This repo is not an application. It is a clean starting point for a real project
 - a repo-wide agent contract
 - thin Claude and Codex adapters
 - durable planning and review workflows
+- a choice of repo layout: single repo, or a workspace with nested app repos (e.g. separate frontend and backend repos) sharing one planning and governance surface
 - project-facing documentation placeholders
 - a lightweight implementation skeleton under `src/`
 - optional shared scaffold assets for common project starters
@@ -37,11 +38,13 @@ This repo is not an application. It is a clean starting point for a real project
 - `docs/`
   Durable project context, architecture, runtime, and data-shape docs for the adopted project.
 - `planning/`
-  Goal plans, story/task planning, reviews, onboarding preferences, and optional ADO work-item mirror config.
+  Goal plans, story/task planning, reviews, onboarding preferences, the repo-layout manifest (`planning/repos.md`), and optional ADO work-item mirror config.
 - `rules/`
   Narrow overlays for paths, providers, or stacks when guidance should not live in `AGENTS.md`.
 - `src/`
-  Implementation root with an orchestration-first starter structure for the adopted project.
+  Implementation root with an orchestration-first starter structure for the adopted project (single-repo layout).
+- `apps/`
+  Present only in the workspace layout: nested application repos (e.g. separate frontend and backend repos), each its own Git repo and remote, gitignored here. See [`.shared/standards/repo-layout.md`](./.shared/standards/repo-layout.md).
 - `tests/`
   Automated tests plus conventions for sanitized test data and ephemeral output.
 

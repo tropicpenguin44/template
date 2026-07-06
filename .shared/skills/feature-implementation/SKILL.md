@@ -13,7 +13,11 @@ One of:
 - a story produced by `project-implementation` (path to a `U*` story file or its stub)
 - an ad-hoc feature, review, or improvement request in prose
 
-Plus repo context: `AGENTS.md`, `docs/`, `planning/`, and `.shared/standards/planning-artifact-naming.md` for IDs and paths.
+Plus repo context: `AGENTS.md`, `docs/`, `planning/`, `.shared/standards/planning-artifact-naming.md` for IDs and paths, and `planning/repos.md` for the repo layout.
+
+## Repo Layout Resolution
+
+All stages resolve repos through `planning/repos.md` (rules: `.shared/standards/repo-layout.md`). In the `single` layout every step below happens in this repo, exactly as written. In the `workspace` layout: story branches, code commits, pushes, and PRs happen in each task's target app repo (identically named branches, one PR per touched repo, cross-linked); planning artifacts, deliverable docs, and `docs/` updates always commit in the workspace repo per its `workspace_flow`. A `target_repo` id not present in the manifest stops the pipeline.
 
 ## Autonomy Contract
 
@@ -24,14 +28,14 @@ Invoking this skill is approval to run the whole pipeline. There is exactly one 
 ### Stage 1 — Scope contract
 
 1. Read the input and the smallest useful repo context (project brief, architecture, touched code areas).
-2. Create or update the story file `planning/milestones/sprints/user-stories/U*/U*-{stub}.md` from `.shared/standards/templates/story-plan-template.md`: outcome, non-goals, in/out of scope, touched areas, acceptance criteria, eval plan, verification plan, ADO frontmatter.
+2. Create or update the story file `planning/milestones/sprints/user-stories/U*/U*-{stub}.md` from `.shared/standards/templates/story-plan-template.md`: outcome, non-goals, in/out of scope, target repos (`target_repos` frontmatter), touched areas, acceptance criteria, eval plan, verification plan, ADO frontmatter.
 3. Acceptance criteria must be outcome-shaped and checkable: behavior criteria, eval criteria (benchmarks, measurable targets, or concrete deliverable paths), and the standing review gates (`code-reviewer`, `complexity-reviewer` findings resolved).
 4. **User gate:** present the story file and iterate until the user approves the scope. Do not proceed on silence.
 
 ### Stage 2 — Task breakdown
 
 1. Break the story into atomic tasks, each the size of one reviewable commit, ordered by dependency.
-2. Write one task spec per task (`U*/{ws}/T*-{stub}.md` from `.shared/standards/templates/task-spec-template.md`) with goal, scope, acceptance criteria, implementation notes naming the existing code paths to extend, and the smallest meaningful verification.
+2. Write one task spec per task (`U*/{ws}/T*-{stub}.md` from `.shared/standards/templates/task-spec-template.md`) with goal, scope, target repo, acceptance criteria, implementation notes naming the existing code paths to extend, and the smallest meaningful verification. A task never spans repos; work that touches both sides of a contract (e.g. an API change and its consumer) is adjacent tasks ordered provider-first.
 3. Record the task table in the story file.
 
 ### Stage 3 — Council review
@@ -45,19 +49,19 @@ Invoking this skill is approval to run the whole pipeline. There is exactly one 
 ### Stage 4 — Tracking and branch
 
 1. If the project uses the ADO mirror: run `py planning/scripts/ado_update.py validate`, fix findings, then `apply` to create/update the story and task work items.
-2. Create the story branch (`story/U*-{stub}`) from the default branch.
+2. Create the story branch (`story/U*-{stub}`) from the default branch of each target repo.
 3. Set the story state to in progress (`ado_update.py set-state`).
 
 ### Stage 5 — Task loop
 
 For each task, in order:
 
-1. **Implement** — dispatch `implementer` with the task spec. One task, one commit-sized change.
+1. **Implement** — dispatch `implementer` with the task spec, working in the task's target repo. One task, one commit-sized change.
 2. **Test** — dispatch `test-engineer` to add/extend tests and run the task's verification plan, including the eval commands named in the criteria.
 3. **Runtime verification** — when the task touches UI, dispatch `frontend-verifier`; when it touches the database, dispatch `db-verifier`. Failures return to step 1 with the evidence.
 4. **Review** — dispatch `code-reviewer` (correctness) and `complexity-reviewer` (over-engineering) on the working diff. Blocking findings return to step 1; intentionally accepted findings are recorded in the task spec.
 5. **Record outcome** — dispatch `doc-curator` to update the story's deliverable doc (`U*/deliverables/D*-{stub}.md` from `.shared/standards/templates/deliverable-template.md`): completed, still open, artifact locations, eval results.
-6. **Commit** — dispatch `release-scribe` to write the commit message (task key, deliverable pointer, verification evidence, `AB#<id>` when applicable), commit, post the ADO commit comment, and update task state.
+6. **Commit** — dispatch `release-scribe` to write the commit message (task key, deliverable pointer, verification evidence, `AB#<id>` when applicable), commit in the task's target repo (workspace layout: planning/deliverable updates commit separately in the workspace repo), post the ADO commit comment, and update task state.
 
 A task is done only when its acceptance criteria have evidence and both review gates are clear.
 
@@ -83,13 +87,13 @@ Dispatch `code-reviewer` fresh against the full branch diff with the story file,
 
 ### Stage 10 — Pull request
 
-1. Push the story branch to the remote.
-2. Dispatch `release-scribe` to draft the PR body from `.github/pull_request_template.md` (outcome, implementation, verification evidence, checked acceptance criteria, story link), open the PR against the collaboration branch, post the ADO PR comment (`comment-pr`), and run `pr-transition --event opened`.
-3. Report: PR URL, work item URLs, deliverable doc path, eval results, and anything intentionally deferred.
+1. Push the story branch of each touched repo to its remote.
+2. Dispatch `release-scribe` to draft each PR body from that repo's `.github/pull_request_template.md` (outcome, implementation, verification evidence, checked acceptance criteria, story link), open the PR against the collaboration branch, post the ADO PR comment (`comment-pr`), and run `pr-transition --event opened`. Workspace layout: sibling PRs from the same story cross-link each other; planning commits land per `workspace_flow`.
+3. Report: PR URL(s), work item URLs, deliverable doc path, eval results, and anything intentionally deferred.
 
 ## Expected Output
 
-A pushed story branch with one commit per task, a PR whose body evidences the acceptance criteria, synced ADO work items with commit/PR comments, a finalized deliverable doc, and durable docs that match the new behavior.
+A pushed story branch with one commit per task (per touched repo in the workspace layout), a PR per touched repo whose body evidences the acceptance criteria, synced ADO work items with commit/PR comments, a finalized deliverable doc, and durable docs that match the new behavior.
 
 ## Stop Conditions
 

@@ -26,7 +26,7 @@ Invoking this skill is approval for the full loop including the fix commit. The 
 ### Stage 2 — Remediation contract
 
 1. Create a review group `planning/reviews/RR-*-{stub}/` with a summary file and one `RT-*` task per defect (templates: `.shared/standards/templates/review-report-template.md`).
-2. Each task records: reproduction evidence, suspected cause, scope boundary, and acceptance criteria — at minimum "the reproduction from Stage 1 passes" and "no regression in the surrounding suite."
+2. Each task records: reproduction evidence, suspected cause, scope boundary, target repo (`planning/repos.md` id; the fix commit, branch, and PR happen there — see `.shared/standards/repo-layout.md`), and acceptance criteria — at minimum "the reproduction from Stage 1 passes" and "no regression in the surrounding suite."
 3. If the defect belongs to an existing story, also add a `T*` task spec under that story so the ADO mirror tracks it; the fix commit then references that task key.
 
 ### Stage 3 — Fix loop
@@ -46,7 +46,7 @@ Repeat until the reproduction passes:
 
 1. Record the outcome in the review group summary: cause, fix location, evidence before/after.
 2. Dispatch `release-scribe` to commit (referencing the RT/T key and evidence; `AB#<id>` when linked to a work item), post the ADO commit comment when linked, and update states.
-3. Standalone fixes: push a `fix/RT-*-{stub}` branch and open the PR with reproduction and after-evidence in the body. Fixes on an active story branch: leave the commit for that story's Stage 10.
+3. Standalone fixes: push a `fix/RT-*-{stub}` branch in the target repo and open the PR with reproduction and after-evidence in the body (workspace layout: the RR artifacts commit in the workspace repo). Fixes on an active story branch: leave the commit for that story's Stage 10.
 4. Report: cause, fix, evidence links, and any follow-up risk observed nearby.
 
 ## Hotfix Mode

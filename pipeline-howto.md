@@ -154,6 +154,15 @@ All tracking flows through `planning/scripts/ado_update.py` (config: `planning/a
 
 Projects that skip ADO leave `ado_sync: disabled` in frontmatter; pipelines skip the tracking stages cleanly.
 
+## Repo Layouts
+
+Adopted projects declare their layout in `planning/repos.md` (rules: `.shared/standards/repo-layout.md`):
+
+- **`single`** (default): this repo is the application. Pipelines behave exactly as described above.
+- **`workspace`**: this repo holds governance, planning, and docs; app repos (one or more — e.g. a frontend and a backend) live under `apps/`, each its own Git repo and remote, gitignored here. Stories name their target repos, each task targets exactly one, and the branch/commit/PR stages run per touched app repo with identically named branches and cross-linked PRs. Planning artifacts, deliverables, and `docs/` always commit in the workspace repo. Push the workspace repo to its own remote to share planning with contributors.
+
+Sessions always launch from this repo's root in either layout; app repos carry pointer contracts seeded from `.shared/templates/app-repo/`.
+
 ## Where Artifacts Land
 
 - Story plans and task specs: `planning/milestones/sprints/user-stories/U*/`
@@ -164,6 +173,8 @@ Projects that skip ADO leave `ado_sync: disabled` in frontmatter; pipelines skip
 - Durable architecture and context: `docs/` (authority map: `docs/document_authority.md`)
 - Council personas: `.shared/standards/council-personas.md`
 - Templates: `.shared/standards/templates/`
+
+In the workspace layout every artifact above stays in the workspace repo; app repos hold only code, tests, and their own per-repo Git furniture (PR template, CI, hooks).
 
 ## Dual-Agent Notes
 

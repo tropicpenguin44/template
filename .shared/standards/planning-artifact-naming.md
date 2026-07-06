@@ -77,6 +77,7 @@ Outside the active scope, use the full absolute ID.
 
 ## Usage Guidance
 
+- Planning artifacts always live in the repo that carries `planning/` — in the `workspace` layout that is the workspace repo, never an app repo (`.shared/standards/repo-layout.md`).
 - Prefer absolute IDs in filenames, links, cross-document references, and automation metadata.
 - Relative references are shorthand for discussion, headings, tables, and current-scope notes.
 - Do not mix this scheme with generic IDs such as `STORY-001` or `TASK-011` in new durable artifacts.

@@ -29,7 +29,8 @@ Reusable process logic should exist once in `.shared/`. Provider-specific surfac
 
 - `docs/` holds durable project knowledge.
 - `planning/` holds delivery and review state.
-- `src/` holds implementation code.
+- `src/` holds implementation code (single-repo layout).
+- `apps/` holds nested application repos (workspace layout).
 - `tests/` holds automated verification.
 
 That separation is meant to keep the repo understandable, auditable, and easier for both humans and agents to navigate.
@@ -43,7 +44,9 @@ This repo separates work into a few clear surfaces:
 - `planning/`
   Delivery artifacts such as goals, stories, tasks, reviews, and onboarding preferences.
 - `src/`
-  Implementation code, with `orchestration/` as the main workflow composition layer.
+  Implementation code, with `orchestration/` as the main workflow composition layer (single-repo layout).
+- `apps/`
+  In the workspace layout, the nested app repos — each its own Git repo with its own remote, gitignored by this repo. Layout rules: [`.shared/standards/repo-layout.md`](./.shared/standards/repo-layout.md).
 - `.shared/`
   Canonical reusable skills, agent specs, standards, and templates.
 - `.claude/` and `.agents/`
@@ -57,14 +60,23 @@ When adopting this scaffold in Azure DevOps, create a new target repo for the re
 
 The goal is to start the adopted project as its own repository with its own remote, branches, PRs, and audit trail, while still inheriting the scaffold structure and files. In practice, copy the working tree contents, do not carry forward the source repo's `.git` directory, and then make the first commit in the new ADO repo as the project-specific starting point.
 
-### 1. Read The Canonical Surfaces
+### 1. Choose The Repo Layout
+
+Declare the layout in [planning/repos.md](./planning/repos.md); the rules live in [`.shared/standards/repo-layout.md`](./.shared/standards/repo-layout.md).
+
+- **`single`** (default): this repo is the application — code in `src/`, nothing else to configure. Right whenever one repo can hold the whole system.
+- **`workspace`**: application code must live in its own repo(s) — the common case being a separate frontend repo and backend repo. This repo becomes a thin workspace holding governance, `planning/`, and `docs/` once, instead of duplicating them per app repo. Create each app repo under `apps/<name>/` seeded from [`.shared/templates/app-repo/`](./.shared/templates/app-repo/), register it in the manifest, and delete the unused `src/` skeleton. The layout works with a single app repo too, when planning should be tracked separately from the code.
+
+Sharing planning with contributors: the workspace repo is a normal Git repo — give it its own remote and push it, and planning, docs, and governance travel with normal Git history and PRs. Collaborative teams that want planning changes reviewed set `workspace_flow: branch-pr` in the manifest.
+
+### 2. Read The Canonical Surfaces
 
 - [AGENTS.md](./AGENTS.md) for the repo-wide working contract
 - [docs/document_authority.md](./docs/document_authority.md) for where durable information belongs
 - [src/README.md](./src/README.md) for the implementation layout
 - [tests/README.md](./tests/README.md) for test conventions
 
-### 2. Fill In The Project Placeholders
+### 3. Fill In The Project Placeholders
 
 Update these before active delivery starts:
 
@@ -75,7 +87,7 @@ Update these before active delivery starts:
 - [docs/schemas.md](./docs/schemas.md) when the project owns durable data contracts
 - [planning/project_onboarding.md](./planning/project_onboarding.md)
 
-### 3. Decide Whether ADO Mirroring Is In Scope
+### 4. Decide Whether ADO Mirroring Is In Scope
 
 If the project will mirror planning artifacts into Azure DevOps:
 
@@ -85,9 +97,11 @@ If the project will mirror planning artifacts into Azure DevOps:
 
 If not, leave `planning/ado_config.md` as an unused optional scaffold artifact or remove it as part of project-specific tailoring.
 
-### 4. Stand Up The Implementation Surface
+### 5. Stand Up The Implementation Surface
 
-Use the tracked `src/` skeleton as the starting point:
+In the workspace layout this step happens inside each app repo instead: seed from [`.shared/templates/app-repo/`](./.shared/templates/app-repo/), add the stack-specific structure there, and remove this repo's `src/` skeleton.
+
+For the single-repo layout, use the tracked `src/` skeleton as the starting point:
 
 - [src/orchestration/README.md](./src/orchestration/README.md)
 - [src/services/README.md](./src/services/README.md)
@@ -101,7 +115,7 @@ Keep `orchestration/` as the main composition layer and remove directories the a
 
 Optional starter scaffolds for common infra helpers live under [`.shared/templates/python/connectors/`](./.shared/templates/python/connectors/) and [`.shared/templates/python/api/`](./.shared/templates/python/api/). Current examples include Azure Key Vault read, ODBC connectivity, and HTTP/API client starters. Copy them into `src/` only when the adopted project truly needs them.
 
-### 5. Verify The Template State
+### 6. Verify The Template State
 
 Install the tooling dependencies once (see the Setup section in [README.md](./README.md)), then run:
 
@@ -171,7 +185,8 @@ Then confirm:
 - active owners and review expectations
 - runtime or environment constraints
 - whether ADO mirroring is active
-- which `src/` modules currently own orchestration, services, and interfaces
+- the repo layout in [planning/repos.md](./planning/repos.md) — single repo, or a workspace with app repos to clone into `apps/`
+- which `src/` modules (or app repos) currently own orchestration, services, and interfaces
 
 ## Provider Adapters
 

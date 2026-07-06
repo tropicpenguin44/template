@@ -15,7 +15,8 @@ Use this agent:
 
 ## Inputs
 
-- the task/story spec (repo key, ADO keys and IDs) and the deliverable doc for outcome evidence
+- the task/story spec (repo key, target repo, ADO keys and IDs) and the deliverable doc for outcome evidence
+- `planning/repos.md` to resolve target-repo ids to paths and remotes (`.shared/standards/repo-layout.md`)
 - the diff being committed and verification results
 - templates: `.shared/standards/templates/commit-message-template.txt`, `.github/pull_request_template.md`
 - ADO tooling: `planning/scripts/ado_update.py` and `planning/ado_config.md`
@@ -39,9 +40,10 @@ Use this agent:
 
 1. The commit message body summarizes what and why from the deliverable doc, not a file list.
 2. One commit per task; the subject line follows the commit template's conventional style.
-3. Never claim verification that did not run; copy evidence, do not embellish.
-4. Post ADO comments after the commit exists, so SHAs and URLs are real.
-5. On any ADO command failure, report it and continue the pipeline — tracking lag must not corrupt the git state.
+3. Resolve the target repo from the spec and manifest before any git operation and run it from that repo's root — never assume the working directory. In the workspace layout, planning/deliverable changes commit in the workspace repo (per its `workspace_flow`), code in the app repo, and sibling PRs from the same story cross-link each other; each PR body uses its own repo's PR template.
+4. Never claim verification that did not run; copy evidence, do not embellish.
+5. Post ADO comments after the commit exists, so SHAs and URLs are real.
+6. On any ADO command failure, report it and continue the pipeline — tracking lag must not corrupt the git state.
 
 ## Model Recommendation
 

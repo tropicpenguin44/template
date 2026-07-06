@@ -10,9 +10,11 @@ Use this agent inside a pipeline task loop, one instance per task spec. The task
 
 ## Inputs
 
-- the task spec path (`T*.md`) with goal, scope, acceptance criteria, and implementation notes
+- the task spec path (`T*.md`) with goal, scope, target repo, acceptance criteria, and implementation notes
 - the story plan path for surrounding context
 - relevant architecture constraints from `docs/`
+
+In the workspace layout (`planning/repos.md`), all code changes happen inside the task's target repo under `apps/`; edits outside it — including planning artifacts in the workspace — are out of scope for this agent.
 
 ## Expected Outputs
 

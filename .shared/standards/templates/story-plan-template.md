@@ -4,6 +4,8 @@ ado_display_key: US-1.1
 title: <short-title>
 status: planned
 owner: <owner>
+target_repos:
+  - workspace
 ado_sync: enabled
 ado_work_item_type: User Story
 ado_area_path: <ado-project>\<ado-team>
@@ -45,6 +47,7 @@ ADO Display Key: `US-1.1`
 
 - In scope:
 - Out of scope:
+- Target repos (`planning/repos.md` ids; `workspace` in the single layout):
 - Touched areas:
 - Dependencies or blockers:
 
@@ -95,7 +98,7 @@ If a criterion requires a document, planning deliverable, runbook, inventory, re
 
 ## PR Readiness
 
-- Branch:
+- Branches (one per touched repo in the workspace layout, identically named):
 - Reviewers:
 - Required docs updates:
 - Required ADR or doc links:

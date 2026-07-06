@@ -20,7 +20,7 @@ Invoking this skill is approval for the verification sweep, the readiness report
 
 ### Stage 1 — Inventory
 
-1. Enumerate the target's stories with their acceptance criteria, deliverable docs, branch/PR state, and ADO work-item states.
+1. Enumerate the target's stories with their acceptance criteria, deliverable docs, branch/PR state, and ADO work-item states. Workspace layout (`planning/repos.md`): a story's branch/PR state covers every repo it touched — an unmerged sibling PR in any touched repo is an inventory gap, and the release verdict spans all app repos together.
 2. Create a review group `planning/reviews/RR-*-{stub}/` whose summary is the readiness report (`.shared/standards/templates/release-readiness-report-template.md`).
 3. Record inventory gaps immediately: unmerged story PRs, stories not done, criteria without recorded evidence.
 
@@ -44,7 +44,7 @@ Invoking this skill is approval for the verification sweep, the readiness report
 
 ### Stage 5 — Release prep
 
-1. Dispatch `release-scribe` to draft the release notes, the changelog entry, and the version/tag proposal per `.shared/standards/versioning-and-releases.md`.
+1. Dispatch `release-scribe` to draft the release notes, the changelog entry, and the version/tag proposal per `.shared/standards/versioning-and-releases.md` (workspace layout: one version/tag proposal per app repo being released; the changelog stays in the workspace repo).
 2. Finalize the readiness report with links to all evidence and the prepared artifacts.
 3. Report to the user: verdict, evidence summary, prepared artifacts, and the exact release actions awaiting their approval. Do not execute them.
 

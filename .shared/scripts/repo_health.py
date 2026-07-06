@@ -13,6 +13,11 @@ from _repo_checks import REPO_ROOT, Reporter, normalize_text, read_text, repo_re
 
 
 REQUIRED_TEMPLATE_FILES = [
+    ".shared/templates/app-repo/AGENTS.md",
+    ".shared/templates/app-repo/CLAUDE.md",
+    ".shared/templates/app-repo/README.md",
+    ".shared/templates/app-repo/.github/pull_request_template.md",
+    ".shared/templates/app-repo/.gitignore",
     ".shared/standards/templates/adr-template.md",
     ".shared/standards/templates/commit-message-template.txt",
     ".shared/standards/templates/deliverable-template.md",
@@ -31,6 +36,8 @@ REQUIRED_CORE_DOCS = [
     "ONBOARDING.md",
     "pipeline-howto.md",
     ".shared/standards/council-personas.md",
+    ".shared/standards/repo-layout.md",
+    "planning/repos.md",
     ".github/pull_request_template.md",
     ".shared/scripts/_repo_checks.py",
     "docs/document_authority.md",

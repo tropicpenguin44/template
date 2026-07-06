@@ -6,7 +6,7 @@ This repository is a template for AI-first delivery. Work flows through five pip
 
 ## Workflow
 
-- One story = one branch = one PR. One task = one commit.
+- One story = one branch = one PR. One task = one commit. In the `workspace` repo layout this applies per touched app repo, and planning artifacts always commit in the workspace repo — layout is declared in `planning/repos.md`, rules in `.shared/standards/repo-layout.md`.
 - Non-trivial work starts from a story plan with acceptance criteria, not ad hoc edits.
 - After changing scaffold docs, shared workflows, or adapters, validate:
 

@@ -19,7 +19,7 @@ Invoking this skill is approval for the full loop including update commits and t
 ### Stage 1 — Driver and compatibility contract
 
 1. Identify the driver and map the blast radius: affected dependencies, config, code paths, and target versions per `.shared/standards/maintenance-policy.md`.
-2. Create a review group `planning/reviews/RR-*-{stub}/` (templates: `.shared/standards/templates/review-report-template.md`). The summary records: the driver with its advisory/deprecation link, blast radius, target versions, rollback plan, and acceptance criteria — at minimum "the full suite stays green," "the driver is resolved (advisory cleared, deprecation removed, target version reached)," and "no API surface or user-visible behavior change beyond the stated targets."
+2. Create a review group `planning/reviews/RR-*-{stub}/` (templates: `.shared/standards/templates/review-report-template.md`). The summary records: the driver with its advisory/deprecation link, blast radius, target repo(s) per `planning/repos.md` (a maintenance driver often spans app repos; each touched repo gets its own `maint/RR-*` branch and PR per `.shared/standards/repo-layout.md`), target versions, rollback plan, and acceptance criteria — at minimum "the full suite stays green," "the driver is resolved (advisory cleared, deprecation removed, target version reached)," and "no API surface or user-visible behavior change beyond the stated targets."
 3. Create one `RT-*` task per dependency cluster following the policy's batching rules.
 4. If the maintenance belongs to an existing story, also add a `T*` task spec under that story so the ADO mirror tracks it; the commits then reference that task key.
 
@@ -50,7 +50,7 @@ Run the `adr` skill's decision check when the maintenance changed a vendor choic
 
 1. Record the outcome in the RR summary: before/after versions, evidence, and anything intentionally deferred.
 2. Dispatch `doc-curator` to update the runbook and docs where setup steps, commands, or versions changed.
-3. Dispatch `release-scribe` to commit (referencing RT/T keys; `AB#<id>` when linked), update ADO, push a `maint/RR-*-{stub}` branch, and open the PR. The PR body must include a risk note and rollback guidance per the maintenance policy.
+3. Dispatch `release-scribe` to commit (referencing RT/T keys; `AB#<id>` when linked), update ADO, push a `maint/RR-*-{stub}` branch, and open the PR — per touched repo in the workspace layout, cross-linked, with RR artifacts committed in the workspace repo. The PR body must include a risk note and rollback guidance per the maintenance policy.
 
 ## Expected Output
 

@@ -18,6 +18,8 @@ Use this document to define where project information should live so contributor
   `docs/adr/`
 - Delivery planning, goals, and review artifacts:
   `planning/`
+- Repository layout and app-repo manifest:
+  `planning/repos.md`
 - Project onboarding preferences and team metadata:
   `planning/project_onboarding.md`
 

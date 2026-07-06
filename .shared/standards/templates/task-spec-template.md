@@ -4,6 +4,7 @@ ado_display_key: TK-1.1.1
 title: <short-title>
 status: planned
 owner: <owner>
+target_repo: workspace
 ado_sync: enabled
 ado_work_item_type: Task
 ado_area_path: <ado-project>\<ado-team>
@@ -36,6 +37,7 @@ ADO Display Key: `TK-1.1.1`
 
 - In scope:
 - Out of scope:
+- Target repo (`planning/repos.md` id; the commit for this task lands there):
 - Expected files or areas:
 
 ## Acceptance Criteria
