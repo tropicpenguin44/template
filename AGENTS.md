@@ -2,7 +2,7 @@
 
 Canonical instruction contract for every agent in this repo (Claude Code and Codex). Provider wrappers stay thin and defer here.
 
-This repository is a template for AI-first delivery. Work flows through three pipelines — `feature-implementation`, `project-implementation`, `bugfix-remediation` — described in [pipeline-howto.md](./pipeline-howto.md). Canonical skills and agent specs live in `.shared/`; `.claude/` and `.agents/` hold thin adapters; durable knowledge in `docs/`; delivery state in `planning/`; narrow overlays in `rules/`.
+This repository is a template for AI-first delivery. Work flows through five pipelines — `project-implementation`, `feature-implementation`, `bugfix-remediation`, `maintenance-remediation`, `release-readiness` — described in [pipeline-howto.md](./pipeline-howto.md), which also carries the pathway selection table. Canonical skills and agent specs live in `.shared/`; `.claude/` and `.agents/` hold thin adapters; durable knowledge in `docs/`; delivery state in `planning/`; narrow overlays in `rules/`.
 
 ## Workflow
 

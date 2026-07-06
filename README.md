@@ -16,7 +16,7 @@ This repo is not an application. It is a clean starting point for a real project
 
 1. Read [ONBOARDING.md](./ONBOARDING.md).
 2. Read [AGENTS.md](./AGENTS.md) for the shared operating contract.
-3. Read [pipeline-howto.md](./pipeline-howto.md) — the three delivery pipelines (`/project-implementation`, `/feature-implementation`, `/bugfix-remediation`) are how work gets done in adopted repos.
+3. Read [pipeline-howto.md](./pipeline-howto.md) — the five delivery pipelines (`/project-implementation`, `/feature-implementation`, `/bugfix-remediation`, `/maintenance-remediation`, `/release-readiness`) are how work gets done in adopted repos.
 4. For a new project, run `/project-implementation` with your brief; it scaffolds the repo, fills the placeholders under [`docs/`](./docs/) and [`planning/`](./planning/), and sets up the optional Azure DevOps mirror ([`planning/ado_config.md`](./planning/ado_config.md)).
 5. Copy optional starter scaffolds from [`.shared/templates/`](./.shared/templates/) only when the adopted project actually needs them.
 
@@ -25,7 +25,7 @@ This repo is not an application. It is a clean starting point for a real project
 - `AGENTS.md`
   Repo-wide workflow, safety, and output rules.
 - `pipeline-howto.md`
-  Operator's guide to the three delivery pipelines, their stages, user gates, and per-role model matrix.
+  Operator's guide to the five delivery pipelines, their stages, user gates, and per-role model matrix.
 - `ONBOARDING.md`
   Human-readable guide for planning, implementation, handoff, and hosting choices.
 - `.shared/`

@@ -24,4 +24,4 @@ Each adapter should:
 
 The adapter should not duplicate the full workflow body from `.shared/`.
 
-Current wrappers cover the three delivery pipelines (`feature-implementation`, `project-implementation`, `bugfix-remediation`), the `adr` skill, and the role agents those pipelines dispatch (implementation, testing, reviews, verification, docs, and delivery). See [pipeline-howto.md](../pipeline-howto.md) for how the pipelines run and which model each role should use.
+Current wrappers cover the five delivery pipelines (`project-implementation`, `feature-implementation`, `bugfix-remediation`, `maintenance-remediation`, `release-readiness`), the `adr` skill, and the role agents those pipelines dispatch (implementation, testing, reviews, verification, docs, and delivery). See [pipeline-howto.md](../pipeline-howto.md) for how the pipelines run and which model each role should use.

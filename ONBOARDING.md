@@ -115,16 +115,20 @@ Run `py planning/scripts/ado_update.py validate` only if the project uses the AD
 
 ## Delivery Workflow
 
-Delivery flows through three pipelines, documented in [pipeline-howto.md](./pipeline-howto.md):
+Delivery flows through five pipelines, documented in [pipeline-howto.md](./pipeline-howto.md):
 
 - [`.shared/skills/project-implementation/SKILL.md`](./.shared/skills/project-implementation/SKILL.md)
   Turn a project brief into a scoped project repo: council-approved charter and stack, milestones, stories, architecture docs, tracking, and a scaffold PR. This is also how the template gets adopted for a new project.
 - [`.shared/skills/feature-implementation/SKILL.md`](./.shared/skills/feature-implementation/SKILL.md)
   Drive one story (or ad-hoc feature) from scope contract through council review, task-sized commits, eval-gated acceptance, docs, and the final PR.
 - [`.shared/skills/bugfix-remediation/SKILL.md`](./.shared/skills/bugfix-remediation/SKILL.md)
-  Reproduce-first defect fixing with a regression guard.
+  Reproduce-first defect fixing with a regression guard (including a hotfix mode for urgent production impact).
+- [`.shared/skills/maintenance-remediation/SKILL.md`](./.shared/skills/maintenance-remediation/SKILL.md)
+  Behavior-preserving upkeep — dependency upgrades, security patches, deprecations — with a green baseline before changes and regression evidence after.
+- [`.shared/skills/release-readiness/SKILL.md`](./.shared/skills/release-readiness/SKILL.md)
+  Milestone/release verification: aggregate acceptance evidence, run the eval bench, audit docs and tracking, and prepare draft release artifacts. Humans publish; the pipeline never tags or deploys.
 
-Planning artifacts land under `planning/milestones/sprints/user-stories/` (stories, tasks, deliverables) and `planning/reviews/` (bugfix and review groups), named per [`.shared/standards/planning-artifact-naming.md`](./.shared/standards/planning-artifact-naming.md).
+Planning artifacts land under `planning/milestones/sprints/user-stories/` (stories, tasks, deliverables) and `planning/reviews/` (bugfix, maintenance, and release-readiness review groups), named per [`.shared/standards/planning-artifact-naming.md`](./.shared/standards/planning-artifact-naming.md).
 
 The pipelines dispatch the role agents in `.shared/agents/` (implementer, test-engineer, code-reviewer, complexity-reviewer, frontend-verifier, db-verifier, doc-curator, release-scribe, and the council pair). Use [`.shared/skills/adr/SKILL.md`](./.shared/skills/adr/SKILL.md) when a change introduces an architectural decision.
 

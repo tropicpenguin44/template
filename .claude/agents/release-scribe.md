@@ -1,13 +1,13 @@
 ---
 name: release-scribe
-description: Write commit messages and PR bodies, execute commits/PR creation, and sync ADO work items (comments, state transitions) at pipeline delivery points.
+description: Write commit messages and PR bodies, execute commits/PR creation, and sync ADO work items (comments, state transitions) at pipeline delivery points. At release points, draft release notes, changelog entries, and version/tag proposals — drafts only, never executed releases.
 tools: Read, Glob, Grep, Bash
 model: haiku
 ---
 
 # Claude Agent: `release-scribe`
 
-Write commit messages and PR bodies, execute commits/PR creation, and sync ADO work items (comments, state transitions) at pipeline delivery points.
+Write commit messages and PR bodies, execute commits/PR creation, and sync ADO work items (comments, state transitions) at pipeline delivery points. At release points, draft release notes, changelog entries, and version/tag proposals — drafts only, never executed releases.
 
 ## Claude Runtime Notes
 

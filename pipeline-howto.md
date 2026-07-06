@@ -1,6 +1,6 @@
 # Pipeline How-To
 
-The three delivery pipelines are the standard way work gets done in repos adopted from this template. Each is a deterministic stage sequence run by the orchestrating session, dispatching role agents per stage. Canonical definitions live in `.shared/skills/`; this document is the operator's guide.
+The five delivery pipelines are the standard way work gets done in repos adopted from this template. Each is a deterministic stage sequence run by the orchestrating session, dispatching role agents per stage. Canonical definitions live in `.shared/skills/`; this document is the operator's guide.
 
 ## Invoking
 
@@ -9,6 +9,8 @@ The three delivery pipelines are the standard way work gets done in repos adopte
 | Feature | `/feature-implementation <story path or request>` | `$feature-implementation <input>` (or pick from `/skills`) | A `U*` story file from project planning, or an ad-hoc feature/review request |
 | Project | `/project-implementation <brief path>` | `$project-implementation <brief>` (or pick from `/skills`) | A project brief (markdown or prose) |
 | Bugfix | `/bugfix-remediation <defect report>` | `$bugfix-remediation <report>` (or pick from `/skills`) | Observed vs expected behavior and how to trigger it |
+| Maintenance | `/maintenance-remediation <driver>` | `$maintenance-remediation <driver>` (or pick from `/skills`) | A maintenance driver: advisory, deprecation, dependency batch, or scheduled window |
+| Release | `/release-readiness <target>` | `$release-readiness <target>` (or pick from `/skills`) | A milestone (`M*`), story set, or version intent to verify for release |
 
 Both providers discover the same skills from the repo: Claude Code from `.claude/skills/` (surfaced as slash commands), Codex from `.agents/skills/` (Agent Skills standard; surfaced in the skills selector, `$` mentions, and implicit matching). New skills appear after a session restart.
 
@@ -19,6 +21,27 @@ Invocation is approval for the whole run: the pipeline commits, syncs ADO, pushe
 - **Feature:** Stage 1 — approve the scope contract (the story file). Iterate on the doc until it says what you want, then the rest runs unattended.
 - **Project:** Stage 1 — approve the charter and stack. Stage 6 — provide external-system access and credentials.
 - **Bugfix:** none; it stops only if it cannot reproduce the defect.
+- **Maintenance:** none; it stops only at its escalation boundaries (feature-scale migrations, dependency replacement, user-reserved pins).
+- **Release:** the release itself — the pathway prepares the report and draft artifacts; tagging, publishing, and deploying are always yours.
+
+## Choosing A Pathway
+
+| The work is... | Pathway |
+| --- | --- |
+| A new project from a brief | `/project-implementation` |
+| A new outcome or behavior change (story or ad-hoc request) | `/feature-implementation` |
+| An observed defect: something behaves wrong | `/bugfix-remediation` |
+| Behavior-preserving upkeep: upgrades, advisories, deprecations, drift | `/maintenance-remediation` |
+| Verifying a milestone or release candidate is shippable | `/release-readiness` |
+
+Routing rules at the edges:
+
+- A defect discovered during maintenance pauses the upgrade for a nested `/bugfix-remediation` (its own commit), then the upgrade resumes.
+- An upgrade that forces a breaking migration escalates from maintenance to `/feature-implementation`; replacing a dependency or vendor is a stack decision that needs the user and an ADR first.
+- A bugfix whose root cause is architectural escalates to `/feature-implementation`.
+- Urgent production-impacting defects run `/bugfix-remediation` in hotfix mode (branch from the production tag, log/monitoring evidence accepted as the reproduction).
+- `/release-readiness` never fixes anything: its remediation list routes each item to `/bugfix-remediation`, `/maintenance-remediation`, or a remediation task under the owning story.
+- Architectural decisions inside any pathway invoke the supporting `adr` skill; `adr` is not a delivery pathway.
 
 ## What Each Pipeline Does
 
@@ -53,6 +76,29 @@ Invocation is approval for the whole run: the pipeline commits, syncs ADO, pushe
 3. **Fix loop** — smallest correct fix, re-run the exact reproduction, iterate; three failed cycles forces re-diagnosis.
 4. **Verify + review** — surrounding suite, regression test kept, code review.
 5. **Close out** — commit with evidence, ADO updates, standalone PR when not part of an open story branch.
+
+For urgent production impact, hotfix mode adjusts the same stages: branch from the production tag, accept log/monitoring evidence as the reproduction, minimal fix, mandatory regression test, and a post-incident note in the RR summary.
+
+### `/maintenance-remediation`
+
+1. **Contract** — RR group naming the driver (advisory, deprecation, drift, window), blast radius, target versions, rollback plan, and behavior-preservation criteria.
+2. **Baseline** — full suite green before any change; a red baseline routes to `/bugfix-remediation` first.
+3. **Update loop** — one dependency cluster per task: smallest change, targeted checks, then the baseline suite; major versions get an impact review first.
+4. **Verify + review** — full suite against the baseline, runtime verifiers where rendering or data changed, code review (plus complexity review when churn grew beyond mechanical bumps).
+5. **ADR check** — vendor, integration, persistence, or security-boundary changes per the ADR policy.
+6. **Close out** — docs/runbook updates, commit and PR with risk and rollback notes on a `maint/RR-*` branch.
+
+Policy: `.shared/standards/maintenance-policy.md`.
+
+### `/release-readiness`
+
+1. **Inventory** — the milestone's stories, criteria, deliverables, PR and ADO state; gaps recorded immediately.
+2. **Verification sweep** — full suite plus the milestone eval bench; end-to-end flows via the runtime verifiers.
+3. **Coherence audit** — doc sync and repo health, runbook drift, ADR follow-through (missing ADRs block), changelog/release-note drafting, tracking audit.
+4. **Verdict** — ready, or a remediation list with each item routed to its pathway.
+5. **Release prep** — draft release notes, changelog entry, and version/tag proposal. *User gate: you publish; it never tags, deploys, or merges to a protected branch.*
+
+Report template: `.shared/standards/templates/release-readiness-report-template.md`; conventions: `.shared/standards/versioning-and-releases.md`.
 
 ## Model Matrix
 
@@ -112,7 +158,8 @@ Projects that skip ADO leave `ado_sync: disabled` in frontmatter; pipelines skip
 
 - Story plans and task specs: `planning/milestones/sprints/user-stories/U*/`
 - Outcome/deliverable docs: `U*/deliverables/D*-*.md`
-- Bugfix review groups: `planning/reviews/RR-*/`
+- Bugfix, maintenance, and release-readiness review groups: `planning/reviews/RR-*/`
+- Changelog: `CHANGELOG.md` (created at the first release; conventions: `.shared/standards/versioning-and-releases.md`)
 - Milestones: `planning/milestones/M*-*.md`
 - Durable architecture and context: `docs/` (authority map: `docs/document_authority.md`)
 - Council personas: `.shared/standards/council-personas.md`

@@ -49,6 +49,17 @@ Repeat until the reproduction passes:
 3. Standalone fixes: push a `fix/RT-*-{stub}` branch and open the PR with reproduction and after-evidence in the body. Fixes on an active story branch: leave the commit for that story's Stage 10.
 4. Report: cause, fix, evidence links, and any follow-up risk observed nearby.
 
+## Hotfix Mode
+
+For urgent production-impacting defects, run the same stages with these adjustments:
+
+- Branch from the production tag or release commit instead of the default branch; name it `hotfix/RT-*-{stub}`.
+- Stage 1 accepts log, monitoring, or customer evidence as the reproduction when a local repro cannot be built fast enough — record the exact evidence and how recovery will be observed.
+- Keep the fix to the minimum that removes the impact; follow-up hardening becomes a routed follow-up task, not part of the hotfix.
+- The regression test remains mandatory before close-out.
+- Add a short post-incident note to the RR summary: impact, timeline, cause, and the guard added.
+- Deploys and rollbacks remain explicit human actions per `.shared/standards/hooks-and-ci-policy.md`.
+
 ## Expected Output
 
 The defect no longer reproduces, a regression check guards it, the fix is committed with tracking updated, and a PR exists when the fix stands alone.

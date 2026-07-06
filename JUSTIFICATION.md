@@ -41,7 +41,7 @@ This centralizes pytest behavior for the scaffold so verification runs consisten
 This file explains why each intentional scaffold artifact exists, which makes the template easier to prune, adapt, or defend during adoption. It is necessary because a reusable template accumulates structure quickly and benefits from explicit rationale.
 
 ### `pipeline-howto.md`
-This is the operator's guide to the three delivery pipelines: how to invoke them, their stage sequences, user gates, the per-role model matrix for Claude Code and Codex, and the ADO wiring. It is necessary because the pipelines are the repo's primary delivery mechanism and need one discoverable entry point.
+This is the operator's guide to the five delivery pipelines: how to choose between them, how to invoke them, their stage sequences, user gates, the per-role model matrix for Claude Code and Codex, and the ADO wiring. It is necessary because the pipelines are the repo's primary delivery mechanism and need one discoverable entry point.
 
 ## GitHub Surface
 
@@ -88,6 +88,12 @@ This is the canonical workflow for creating or updating an architecture decision
 ### `.shared/skills/bugfix-remediation/SKILL.md`
 This is the canonical reproduce-first defect pipeline: capture the failure as a test, visual walk-through, or data query, fix minimally, and iterate until the behavior is gone with a regression guard. It is necessary because bug fixing has a distinct shape from feature delivery and deserves its own deterministic path.
 
+### `.shared/skills/maintenance-remediation/SKILL.md`
+This is the canonical behavior-preserving upkeep pipeline: name the maintenance driver, contract the compatibility boundary, baseline the suite, update incrementally, and prove nothing user-visible changed. It is necessary because dependency upgrades, security patches, and deprecations recur in every repo and fit neither the defect shape of bugfix nor the new-outcome shape of feature delivery.
+
+### `.shared/skills/release-readiness/SKILL.md`
+This is the canonical milestone/release verification pipeline: aggregate story acceptance evidence, run the full test and eval bench, audit doc/ADR/tracking coherence, and produce a readiness report with draft release artifacts or a routed remediation list. It is necessary because milestone review gates and the prepare/publish split in the hooks-and-CI policy need a pipeline that assembles release evidence without ever executing the release.
+
 ### `.shared/skills/feature-implementation/SKILL.md`
 This is the canonical feature delivery pipeline: scope contract, atomic task breakdown, council approval, implemented-and-reviewed commits, eval-gated acceptance, docs, ADO tracking, and the final PR. It is necessary because it is the repo's primary delivery mechanism.
 
@@ -122,6 +128,12 @@ This documents the repeatable workflow for SSH-based GitHub authentication and v
 ### `.shared/standards/hooks-and-ci-policy.md`
 This explains the boundary between advisory local hooks and harder enforcement surfaces like CI or permissions. It is necessary because the scaffold wants safety controls without pretending local hooks are sufficient governance.
 
+### `.shared/standards/maintenance-policy.md`
+This defines the rules the maintenance pipeline runs on: severity response per driver, batching, pinning and lockfile discipline, version-jump boundaries, and escalation. It is necessary because behavior-preserving upkeep is only safe to automate when its judgment calls are written down and challengeable.
+
+### `.shared/standards/versioning-and-releases.md`
+This defines versioning, tagging, changelog, and release-note conventions, and the prepare/publish boundary between pipelines and humans. It is necessary because release artifacts are only consistent when their format and approval line live in one shared standard.
+
 ### `.shared/standards/model-and-context-efficiency.md`
 This describes how to choose proportional artifact and model usage when working in the repo. It is necessary because an AI-first scaffold benefits from explicit efficiency norms, not just code norms.
 
@@ -148,6 +160,9 @@ This gives project charters a standard shape covering outcomes, constraints, sta
 
 ### `.shared/standards/templates/pr-template.md`
 This provides a provider-neutral PR narrative template aligned to the scaffold's handoff expectations. It is necessary because review quality improves when outcomes, verification, and risks are always surfaced.
+
+### `.shared/standards/templates/release-readiness-report-template.md`
+This gives release-readiness reports a consistent shape: target, story acceptance, verification, coherence, risks, and a verdict with routed remediation items. It is necessary because the release decision is a human approval that deserves a comparable evidence package every time.
 
 ### `.shared/standards/templates/review-report-template.md`
 This gives review artifacts a consistent reporting structure. It is necessary because durable reviews are more useful when they can be read and compared quickly.
@@ -186,7 +201,7 @@ One thin Codex-facing adapter exists per shared agent spec (`code-reviewer`, `co
 ## .agents Skill Adapters
 
 ### `.agents/skills/*/SKILL.md`
-One Codex skill exists per shared skill (`adr`, `bugfix-remediation`, `feature-implementation`, `project-implementation`), in the `<name>/SKILL.md` shape with `name`/`description` frontmatter required by the open Agent Skills standard. Codex discovers `.agents/skills/` at the repo root automatically, making the pipelines invocable from the skills selector and by implicit matching. Each points to `AGENTS.md` and the canonical SKILL.md rather than duplicating the pipeline body.
+One Codex skill exists per shared skill (`adr`, `bugfix-remediation`, `feature-implementation`, `maintenance-remediation`, `project-implementation`, `release-readiness`), in the `<name>/SKILL.md` shape with `name`/`description` frontmatter required by the open Agent Skills standard. Codex discovers `.agents/skills/` at the repo root automatically, making the pipelines invocable from the skills selector and by implicit matching. Each points to `AGENTS.md` and the canonical SKILL.md rather than duplicating the pipeline body.
 
 ## .agents Overview
 
@@ -201,7 +216,7 @@ One thin Claude subagent definition exists per shared agent spec (same ten roles
 ## .claude Skill Adapters
 
 ### `.claude/skills/*/SKILL.md`
-One thin Claude skill adapter exists per shared skill, making the pipelines invocable as `/feature-implementation`, `/project-implementation`, `/bugfix-remediation`, and `/adr`. Each points to `AGENTS.md` and the canonical SKILL.md and instructs stage-by-stage execution through the `.claude/agents/` roles. They are necessary because slash-command invocation is the intended user entry point on Claude Code.
+One thin Claude skill adapter exists per shared skill, making the pipelines invocable as `/project-implementation`, `/feature-implementation`, `/bugfix-remediation`, `/maintenance-remediation`, `/release-readiness`, and `/adr`. Each points to `AGENTS.md` and the canonical SKILL.md and instructs stage-by-stage execution through the `.claude/agents/` roles. They are necessary because slash-command invocation is the intended user entry point on Claude Code.
 
 ## .claude Runtime Files
 
