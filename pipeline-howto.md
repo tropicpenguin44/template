@@ -165,11 +165,11 @@ Sessions always launch from this repo's root in either layout; app repos carry p
 
 ## Where Artifacts Land
 
-- Story plans and task specs: `planning/milestones/sprints/user-stories/U*/`
+- Milestones, sprints, stories, and tasks nest as folders: `planning/milestones/M*/S*/U*/T*/`, each level holding its own descriptive `.md`
+- Story plans and task specs: `planning/milestones/M*/S*/U*/`
 - Outcome/deliverable docs: `U*/deliverables/D*-*.md`
 - Bugfix, maintenance, and release-readiness review groups: `planning/reviews/RR-*/`
 - Changelog: `CHANGELOG.md` (created at the first release; conventions: `.shared/standards/versioning-and-releases.md`)
-- Milestones: `planning/milestones/M*-*.md`
 - Durable architecture and context: `docs/` (authority map: `docs/document_authority.md`)
 - Council personas: `.shared/standards/council-personas.md`
 - Templates: `.shared/standards/templates/`

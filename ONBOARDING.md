@@ -142,7 +142,7 @@ Delivery flows through five pipelines, documented in [pipeline-howto.md](./pipel
 - [`.shared/skills/release-readiness/SKILL.md`](./.shared/skills/release-readiness/SKILL.md)
   Milestone/release verification: aggregate acceptance evidence, run the eval bench, audit docs and tracking, and prepare draft release artifacts. Humans publish; the pipeline never tags or deploys.
 
-Planning artifacts land under `planning/milestones/sprints/user-stories/` (stories, tasks, deliverables) and `planning/reviews/` (bugfix, maintenance, and release-readiness review groups), named per [`.shared/standards/planning-artifact-naming.md`](./.shared/standards/planning-artifact-naming.md).
+Planning artifacts land under `planning/milestones/` as a nested tree — one folder per milestone, sprint folders within it, story folders within each sprint, and task folders within each story (plus per-story `deliverables/`) — and under `planning/reviews/` (bugfix, maintenance, and release-readiness review groups), named per [`.shared/standards/planning-artifact-naming.md`](./.shared/standards/planning-artifact-naming.md).
 
 The pipelines dispatch the role agents in `.shared/agents/` (implementer, test-engineer, code-reviewer, complexity-reviewer, frontend-verifier, db-verifier, doc-curator, release-scribe, and the council pair). Use [`.shared/skills/adr/SKILL.md`](./.shared/skills/adr/SKILL.md) when a change introduces an architectural decision.
 

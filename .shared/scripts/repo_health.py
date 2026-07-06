@@ -25,6 +25,7 @@ REQUIRED_TEMPLATE_FILES = [
     ".shared/standards/templates/pr-template.md",
     ".shared/standards/templates/project-charter-template.md",
     ".shared/standards/templates/review-report-template.md",
+    ".shared/standards/templates/sprint-template.md",
     ".shared/standards/templates/story-plan-template.md",
     ".shared/standards/templates/task-spec-template.md",
 ]
@@ -44,7 +45,6 @@ REQUIRED_CORE_DOCS = [
     "src/README.md",
     "tests/README.md",
     "planning/milestones/README.md",
-    "planning/milestones/sprints/user-stories/README.md",
     "planning/reviews/README.md",
     "pytest.ini",
 ]

@@ -25,8 +25,8 @@ ado_sync_status: pending
 
 # Task Spec: <task-id> <short-title>
 
-Folder: `U1.1.1/5.1-{slug}/`
-Filename: `U1.1.1/5.1-{slug}/T1.1.1.1-{stub}.md`
+Folder: `U1.1.1-{stub}/T1.1.1.1-{stub}/`
+Filename: `U1.1.1-{stub}/T1.1.1.1-{stub}/T1.1.1.1-{stub}.md`
 ADO Display Key: `TK-1.1.1`
 
 ## Goal
@@ -45,7 +45,7 @@ ADO Display Key: `TK-1.1.1`
 - [ ] Criterion 1
 - [ ] Criterion 2
 
-If a criterion requires a written artifact, name the expected path explicitly. Planning outcome artifacts should default to `U1.1.1/deliverables/`, while durable system or operational guidance should name the correct long-term docs path instead.
+If a criterion requires a written artifact, name the expected path explicitly. Planning outcome artifacts should default to the story's `deliverables/` folder, while durable system or operational guidance should name the correct long-term docs path instead. Working records for this task (scoping notes, implementation notes, validation notes) live in this task folder.
 
 ## Implementation Notes
 

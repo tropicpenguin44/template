@@ -356,8 +356,7 @@ class AdoConfig:
         )
         iteration_path_strategy = parse_scalar(metadata.get("iteration_path_strategy")) or "explicit_only"
         sync_roots = metadata.get("sync_roots") or [
-            "planning/milestones/sprints/user-stories/**/*.md",
-            "planning/milestones/sprints/user-stories/tasks/**/*.md",
+            "planning/milestones/**/*.md",
         ]
         audit_dir = parse_scalar(metadata.get("audit_dir"))
         auth_env_var = parse_scalar(metadata.get("auth_env_var")) or "ADO_PAT"

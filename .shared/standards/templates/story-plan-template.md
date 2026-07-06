@@ -27,14 +27,14 @@ ado_sync_status: pending
 
 # Story Plan: <story-id> <short-title>
 
-Folder: `U1.1.1/`
-Filename: `U1.1.1/U1.1.1-{stub}.md`
+Folder: `planning/milestones/M1-{stub}/S1.1-{stub}/U1.1.1-{stub}/`
+Filename: `U1.1.1-{stub}/U1.1.1-{stub}.md`
 ADO Display Key: `US-1.1`
 
-## Workstream Structure
+## Story Folder Structure
 
-- Numbered workstream folders:
-- Default deliverables path: `U1.1.1/deliverables/`
+- One task folder per task: `T1.1.1.1-{stub}/` (task spec plus that task's working records)
+- Default deliverables path: `U1.1.1-{stub}/deliverables/`
 - Durable docs expected outside `deliverables/`:
 
 ## Outcome
@@ -53,9 +53,9 @@ ADO Display Key: `US-1.1`
 
 ## Task Plan
 
-| Workstream | Task ID | Task | Intended Commit | Owner | Status |
-| --- | --- | --- | --- | --- | --- |
-| `5.1-{slug}` | T1.1.1.1 |  | `feat: ...` |  | Planned |
+| Task ID | Task | Intended Commit | Owner | Status |
+| --- | --- | --- | --- | --- |
+| T1.1.1.1 |  | `feat: ...` |  | Planned |
 
 ## Acceptance Criteria
 

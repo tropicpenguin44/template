@@ -28,14 +28,14 @@ Invoking this skill is approval to run the whole pipeline. There is exactly one 
 ### Stage 1 — Scope contract
 
 1. Read the input and the smallest useful repo context (project brief, architecture, touched code areas).
-2. Create or update the story file `planning/milestones/sprints/user-stories/U*/U*-{stub}.md` from `.shared/standards/templates/story-plan-template.md`: outcome, non-goals, in/out of scope, target repos (`target_repos` frontmatter), touched areas, acceptance criteria, eval plan, verification plan, ADO frontmatter.
+2. Create or update the story file `planning/milestones/M*/S*/U*/U*-{stub}.md` (nested per `.shared/standards/planning-artifact-naming.md`; create the milestone and sprint folders first for ad-hoc requests that have no planned home) from `.shared/standards/templates/story-plan-template.md`: outcome, non-goals, in/out of scope, target repos (`target_repos` frontmatter), touched areas, acceptance criteria, eval plan, verification plan, ADO frontmatter.
 3. Acceptance criteria must be outcome-shaped and checkable: behavior criteria, eval criteria (benchmarks, measurable targets, or concrete deliverable paths), and the standing review gates (`code-reviewer`, `complexity-reviewer` findings resolved).
 4. **User gate:** present the story file and iterate until the user approves the scope. Do not proceed on silence.
 
 ### Stage 2 — Task breakdown
 
 1. Break the story into atomic tasks, each the size of one reviewable commit, ordered by dependency.
-2. Write one task spec per task (`U*/{ws}/T*-{stub}.md` from `.shared/standards/templates/task-spec-template.md`) with goal, scope, target repo, acceptance criteria, implementation notes naming the existing code paths to extend, and the smallest meaningful verification. A task never spans repos; work that touches both sides of a contract (e.g. an API change and its consumer) is adjacent tasks ordered provider-first.
+2. Write one task spec per task in its own task folder under the story (`U*/T*-{stub}/T*-{stub}.md` from `.shared/standards/templates/task-spec-template.md`) with goal, scope, target repo, acceptance criteria, implementation notes naming the existing code paths to extend, and the smallest meaningful verification. A task never spans repos; work that touches both sides of a contract (e.g. an API change and its consumer) is adjacent tasks ordered provider-first.
 3. Record the task table in the story file.
 
 ### Stage 3 — Council review

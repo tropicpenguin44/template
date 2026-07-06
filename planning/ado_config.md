@@ -9,7 +9,7 @@ default_parent_project_id:
 default_iteration_path:
 iteration_path_strategy: explicit_item_path
 sync_roots:
-  - planning/milestones/sprints/user-stories/**/*.md
+  - planning/milestones/**/*.md
 auth_env_var: ADO_PAT
 audit_dir: planning/ado-sync
 state_map:

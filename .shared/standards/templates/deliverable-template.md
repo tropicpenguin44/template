@@ -1,7 +1,7 @@
 # Deliverable: D1 <short-title>
 
-Folder: `U1.1.1/deliverables/`
-Filename: `U1.1.1/deliverables/D1-{stub}.md`
+Folder: `U1.1.1-{stub}/deliverables/`
+Filename: `U1.1.1-{stub}/deliverables/D1-{stub}.md`
 Story: `U1.1.1`
 
 ## Completed

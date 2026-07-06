@@ -29,8 +29,7 @@ default_area_path: ExampleProject
 default_iteration_path:
 iteration_path_strategy: explicit_item_path
 sync_roots:
-  - planning/milestones/sprints/user-stories/**/*.md
-  - planning/milestones/sprints/user-stories/tasks/**/*.md
+  - planning/milestones/**/*.md
 audit_dir: planning/ado-sync
 auth_env_var: ADO_PAT
 state_map:
@@ -185,23 +184,19 @@ class AdoUpdateTests(unittest.TestCase):
         self.repo_root.mkdir(parents=True, exist_ok=True)
         (self.repo_root / "planning" / "scripts").mkdir(parents=True)
         (self.repo_root / "planning" / "ado-sync").mkdir(parents=True)
-        (self.repo_root / "planning" / "milestones" / "sprints" / "user-stories" / "tasks").mkdir(
-            parents=True
-        )
-        (self.repo_root / "planning" / "ado_config.md").write_text(CONFIG_TEXT, encoding="utf-8")
-        (self.repo_root / ".env").write_text("ADO_PAT=test-pat\n", encoding="utf-8")
-        self.story_path = (
-            self.repo_root / "planning" / "milestones" / "sprints" / "user-stories" / "U1.1.1-story.md"
-        )
-        self.task_path = (
+        story_dir = (
             self.repo_root
             / "planning"
             / "milestones"
-            / "sprints"
-            / "user-stories"
-            / "tasks"
-            / "T1.1.1.1-task.md"
+            / "M1-milestone"
+            / "S1.1-sprint"
+            / "U1.1.1-story"
         )
+        (story_dir / "T1.1.1.1-task").mkdir(parents=True)
+        (self.repo_root / "planning" / "ado_config.md").write_text(CONFIG_TEXT, encoding="utf-8")
+        (self.repo_root / ".env").write_text("ADO_PAT=test-pat\n", encoding="utf-8")
+        self.story_path = story_dir / "U1.1.1-story.md"
+        self.task_path = story_dir / "T1.1.1.1-task" / "T1.1.1.1-task.md"
         self.story_path.write_text(STORY_TEXT, encoding="utf-8")
         self.task_path.write_text(TASK_TEXT, encoding="utf-8")
 
@@ -223,7 +218,7 @@ class AdoUpdateTests(unittest.TestCase):
         )
 
     def test_split_frontmatter_supports_crlf(self) -> None:
-        crlf_path = self.repo_root / "planning" / "milestones" / "sprints" / "user-stories" / "U2-story.md"
+        crlf_path = self.story_path.parent / "U2-story.md"
         crlf_path.write_bytes(
             b"---\r\nrepo_key: U2\r\ntitle: Windows Story\r\nstatus: planned\r\nowner: Taylor Owner\r\n"
             b"ado_sync: enabled\r\nado_work_item_type: User Story\r\nado_area_path: ExampleProject\r\n"

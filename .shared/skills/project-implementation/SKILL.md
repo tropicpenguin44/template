@@ -42,8 +42,8 @@ There are two user gates: Stage 1 charter approval and Stage 6 external-systems 
 
 ### Stage 4 — Delivery plan
 
-1. Define milestones (`planning/milestones/M*-{stub}.md`): the major success steps, each with outcome and exit criteria.
-2. Define task groups / user stories per milestone (`U*` story files from the story template), each scoped so `feature-implementation` can pick it up directly: outcome, acceptance criteria, eval criteria, dependencies.
+1. Define milestones as folders (`planning/milestones/M*-{stub}/M*-{stub}.md` from the milestone template): the major success steps, each with outcome and exit criteria.
+2. Define sprints within each milestone folder (`M*-{stub}/S*-{stub}/S*-{stub}.md` from the sprint template) and user stories within each sprint folder (`S*-{stub}/U*-{stub}/U*-{stub}.md` from the story template), each story scoped so `feature-implementation` can pick it up directly: outcome, acceptance criteria, eval criteria, dependencies.
 3. Recommend the eval bench in the charter: what measures project success (test suites, benchmark datasets, held-out sets, visual checks), how it is set up, and which criteria gate which milestones.
 
 ### Stage 5 — Architecture docs and review gates

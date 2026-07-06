@@ -6,25 +6,30 @@ Define the canonical naming scheme for planning, ADR, and review artifacts so ID
 
 ## Canonical Filenames And Folders
 
-- Milestones: `M1-{stub}.md`
-- Sprints: `S1.1-{stub}.md`
-- User story folders: `U1.1.1/`
-- User story files: `U1.1.1/U1.1.1-{stub}.md`
-- Workstream folders: `U1.1.1/5.1-{slug}/`
-- Tasks: `U1.1.1/5.1-{slug}/T1.1.1.1-{stub}.md`
-- Deliverables folders: `U1.1.1/deliverables/`
-- Deliverables: `U1.1.1/deliverables/D1-{stub}.md`
+Planning artifacts nest: every level (milestone, sprint, user story, task) is a folder named `{ID}-{stub}/` that contains its own descriptive file `{ID}-{stub}.md` plus one folder per child artifact, so you can drill down milestone -> sprint -> story -> task.
+
+- Milestone folders: `planning/milestones/M1-{stub}/`
+- Milestone files: `M1-{stub}/M1-{stub}.md`
+- Sprint folders: `M1-{stub}/S1.1-{stub}/`
+- Sprint files: `S1.1-{stub}/S1.1-{stub}.md`
+- User story folders: `S1.1-{stub}/U1.1.1-{stub}/`
+- User story files: `U1.1.1-{stub}/U1.1.1-{stub}.md`
+- Task folders: `U1.1.1-{stub}/T1.1.1.1-{stub}/`
+- Task files: `T1.1.1.1-{stub}/T1.1.1.1-{stub}.md`
+- Deliverables folders: `U1.1.1-{stub}/deliverables/`
+- Deliverables: `U1.1.1-{stub}/deliverables/D1-{stub}.md`
 - ADRs: `ADR-0001-{stub}.md`
 - Review report groups: `RR-0001-{stub}/`
 - Review report group summary: `RR-0001-{stub}/RR-0001-{stub}.md`
 - Review tasks inside a review group: `RR-0001-{stub}/RT-0001.1-{stub}.md`
+
+A task folder holds the task file plus that task's working records — scoping notes, implementation notes, validation notes, and other execution-time material. The story-level `deliverables/` folder holds outcome artifacts.
 
 ## Numbering Rules
 
 - Milestones increment as top-level sequence numbers: `M1`, `M2`, `M3`.
 - Sprints are scoped to a milestone: `S1.1`, `S1.2`, `S2.1`.
 - User stories are scoped to a sprint: `U1.1.1`, `U1.1.2`, `U1.2.1`.
-- Workstreams are scoped to a user story and may use decimal numbering such as `5.1`, `5.2`, and `6.1` when the team wants to align work packages to a broader milestone or implementation scheme.
 - Tasks are scoped to a user story: `T1.1.1.1`, `T1.1.1.2`, `T1.1.2.1`.
 - Deliverables are scoped to a user story: `D1`, `D2`, `D3`.
 - ADRs use a repo-wide zero-padded sequence: `ADR-0001`, `ADR-0002`.

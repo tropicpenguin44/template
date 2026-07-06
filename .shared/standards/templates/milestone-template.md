@@ -1,7 +1,7 @@
 # Milestone: M1 <short-title>
 
-Folder: `planning/milestones/`
-Filename: `planning/milestones/M1-{stub}.md`
+Folder: `planning/milestones/M1-{stub}/`
+Filename: `planning/milestones/M1-{stub}/M1-{stub}.md`
 
 ## Outcome
 
@@ -11,11 +11,13 @@ Filename: `planning/milestones/M1-{stub}.md`
 
 - [ ] Criterion (name the eval or evidence path)
 
-## Task Groups
+## Sprints
 
-| Story | Title | Status |
+One folder per sprint under this milestone folder (`S1.1-{stub}/`), each with its own sprint file.
+
+| Sprint | Title | Status |
 | --- | --- | --- |
-| U1.1.1 |  | planned |
+| S1.1 |  | planned |
 
 ## Review Gate
 

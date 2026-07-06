@@ -255,10 +255,7 @@ This is the machine-readable onboarding and automation-preference surface for an
 This is the optional repo-side contract for mirroring planning artifacts into Azure DevOps work items. It is necessary because ADO sync behavior needs explicit configuration if a team chooses to use it.
 
 ### `planning/milestones/README.md`
-This explains how milestone, sprint, story, and task planning should be organized in the repo. It is necessary because structured delivery planning only scales when the artifact layout is predictable.
-
-### `planning/milestones/sprints/user-stories/README.md`
-This explains the expected folder and file shape for story-sized planning work. It is necessary because story decomposition is one of the scaffold's supported planning modes and needs a discoverable convention.
+This explains how milestone, sprint, story, and task planning should be organized in the repo as a nested folder tree (milestone folders containing sprint folders containing story folders containing task folders, each level with its own descriptive file). It is necessary because structured delivery planning only scales when the artifact layout is predictable and each level can be drilled into on its own.
 
 ### `planning/reviews/README.md`
 This explains when and how durable review artifacts should live under planning. It is necessary because not every review needs to persist, but the repo wants a clear home for the ones that do.
