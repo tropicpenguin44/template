@@ -1,4 +1,4 @@
-﻿# Document Authority
+# Document Authority
 
 Use this document to define where project information should live so contributors do not create competing sources of truth.
 

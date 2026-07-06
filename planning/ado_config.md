@@ -1,4 +1,4 @@
-﻿---
+---
 organization: <ado-organization>
 project: <ado-project>
 default_team: <ado-team>

@@ -1,4 +1,4 @@
-﻿# Tests
+# Tests
 
 Use `tests/` for automated verification owned by the adopted project and by the scaffold itself.
 

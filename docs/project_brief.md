@@ -1,4 +1,4 @@
-﻿# Project Brief
+# Project Brief
 
 Use this document for the concise business and delivery framing of the project.
 

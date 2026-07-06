@@ -54,16 +54,8 @@ Check for doc updates when a change affects:
    - must be updated now
    - should be linked to an existing authoritative source
    - can be intentionally skipped with a written reason
-4. Record the result in a doc hygiene note, task summary, PR summary, or review artifact.
+4. Record the result in the story's deliverable doc, task summary, PR summary, or review artifact.
 5. If documentation debt is intentionally deferred, describe the risk and the follow-up owner or task when possible.
-
-## Recommended Artifact
-
-Use `.shared/standards/templates/doc-hygiene-report-template.md` when:
-
-- multiple docs might be drifting
-- a reviewer needs explicit documentation status
-- no-doc-change needs to be justified for a meaningful change
 
 ## Review Expectation
 

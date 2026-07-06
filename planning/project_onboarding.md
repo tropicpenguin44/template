@@ -1,4 +1,4 @@
-﻿---
+---
 code_reference_system: github
 repo_url: <repository-url>
 project_owner: <project-owner-email>

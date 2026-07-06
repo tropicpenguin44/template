@@ -1,4 +1,4 @@
-﻿# Runtime Runbook
+# Runtime Runbook
 
 Use this document for runtime and operational procedures.
 

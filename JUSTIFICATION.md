@@ -25,6 +25,9 @@ This is a deliberately thin provider shim that tells Claude to defer to the shar
 ### `.gitignore`
 This keeps local secrets, caches, temporary test outputs, and other machine-specific noise out of version control. It is necessary because the scaffold is meant to be reused cleanly across projects and contributors.
 
+### `.gitattributes`
+This normalizes line endings for text files so the scaffold behaves identically across Windows and non-Windows contributors. It is necessary because encoding drift (BOMs, mixed CRLF/LF) has already broken the repo's own frontmatter tooling once and is cheap to prevent at the Git layer.
+
 ### `.env.template`
 This gives adopters a safe example of the configuration shape without shipping real credentials. It is necessary because the ADO tooling and future project automation need discoverable environment conventions.
 
@@ -37,6 +40,9 @@ This centralizes pytest behavior for the scaffold so verification runs consisten
 ### `JUSTIFICATION.md`
 This file explains why each intentional scaffold artifact exists, which makes the template easier to prune, adapt, or defend during adoption. It is necessary because a reusable template accumulates structure quickly and benefits from explicit rationale.
 
+### `pipeline-howto.md`
+This is the operator's guide to the three delivery pipelines: how to invoke them, their stage sequences, user gates, the per-role model matrix for Claude Code and Codex, and the ADO wiring. It is necessary because the pipelines are the repo's primary delivery mechanism and need one discoverable entry point.
+
 ## GitHub Surface
 
 ### `.github/pull_request_template.md`
@@ -45,66 +51,48 @@ This gives GitHub-hosted projects a ready-made PR structure that matches the rep
 ## .shared Agent Specs
 
 ### `.shared/agents/code-reviewer/SPEC.md`
-This is the canonical spec for correctness, regression, and behavior review. It is necessary because the scaffold's dual-agent model depends on a durable independent reviewer definition.
+This is the canonical spec for correctness, regression, and behavior review. It is necessary because every pipeline gates task completion on an independent correctness pass.
 
 ### `.shared/agents/complexity-reviewer/SPEC.md`
 This is the canonical spec for simplification and unnecessary-complexity review. It is necessary because the scaffold wants complexity challenged explicitly instead of assuming normal review will catch it.
 
-### `.shared/agents/doc-hygiene/SPEC.md`
-This is the canonical spec for checking document drift and documentation completeness. It is necessary because the repo treats docs as maintained delivery artifacts with real ownership.
+### `.shared/agents/council-reviewer/SPEC.md`
+This is the canonical spec for the persona-driven plan reviewer used at pipeline council gates. It is necessary because one parameterized reviewer role plus the personas standard replaces ten near-identical agent files while preserving five distinct review lenses per pipeline.
 
-### `.shared/agents/planner/SPEC.md`
-This is the canonical spec for planning-focused, read-only scoping work. It is necessary because the repo's planning workflows need a durable authority separate from provider adapters.
+### `.shared/agents/council-synthesizer/SPEC.md`
+This is the canonical spec for merging five persona verdicts into one actionable revision list. It is necessary because raw multi-reviewer output is contradictory by design and the pipelines need a single decision to act on.
 
-### `.shared/agents/repo-governor/SPEC.md`
-This is the canonical spec for repo-structure and governance-sensitive review. It is necessary because reusable scaffolds need protection against scope creep in the template itself.
+### `.shared/agents/db-verifier/SPEC.md`
+This is the canonical spec for read-only database verification. It is necessary because data-layer acceptance criteria need query-backed evidence gathered under a strict no-mutation boundary.
 
-### `.shared/agents/test-strategist/SPEC.md`
-This is the canonical spec for deciding what verification is actually meaningful for a change. It is necessary because the repo wants verification strategy to be intentional and proportional.
+### `.shared/agents/doc-curator/SPEC.md`
+This is the canonical spec for recording outcomes and keeping docs truthful as implementation progresses. It is necessary because documentation maintenance is a pipeline stage with an owner, not goodwill.
 
-### `.shared/agents/update-reporter/SPEC.md`
-This is the canonical spec for structured delivery reporting. It is necessary because status communication is part of the workflow surface the scaffold is trying to standardize.
+### `.shared/agents/frontend-verifier/SPEC.md`
+This is the canonical spec for browser-based visual verification of user-facing behavior. It is necessary because UI acceptance criteria need on-screen evidence, not just passing unit tests.
+
+### `.shared/agents/implementer/SPEC.md`
+This is the canonical spec for one-task-one-commit implementation with a smallest-correct-change decision ladder. It is necessary because the pipelines separate writing code from planning and reviewing it, and the minimal-change discipline lives here.
+
+### `.shared/agents/release-scribe/SPEC.md`
+This is the canonical spec for commit messages, PR bodies, and ADO work-item updates at delivery points. It is necessary because commit-to-task and PR-to-story traceability is an automated pipeline output, not a manual habit.
+
+### `.shared/agents/test-engineer/SPEC.md`
+This is the canonical spec for writing and running the tests and evals that prove acceptance criteria. It is necessary because eval-gated acceptance requires an executable verification role, not just a strategy document.
 
 ## .shared Skill Specs
 
 ### `.shared/skills/adr/SKILL.md`
-This is the canonical workflow for creating or updating an architecture decision record. It is necessary because meaningful design choices need durable rationale that survives beyond a single branch or conversation.
+This is the canonical workflow for creating or updating an architecture decision record, including the check for whether one is warranted. It is necessary because meaningful design choices need durable rationale that survives beyond a single branch or conversation.
 
-### `.shared/skills/architecture-decision-check/SKILL.md`
-This is the canonical workflow for deciding whether ADR treatment is warranted. It is necessary because it gives teams a lightweight way to keep ADR usage disciplined instead of arbitrary.
+### `.shared/skills/bugfix-remediation/SKILL.md`
+This is the canonical reproduce-first defect pipeline: capture the failure as a test, visual walk-through, or data query, fix minimally, and iterate until the behavior is gone with a regression guard. It is necessary because bug fixing has a distinct shape from feature delivery and deserves its own deterministic path.
 
-### `.shared/skills/doc-sync/SKILL.md`
-This is the canonical workflow for aligning documentation with code and workflow changes. It is necessary because the scaffold does not want documentation maintenance to depend on memory or goodwill.
+### `.shared/skills/feature-implementation/SKILL.md`
+This is the canonical feature delivery pipeline: scope contract, atomic task breakdown, council approval, implemented-and-reviewed commits, eval-gated acceptance, docs, ADO tracking, and the final PR. It is necessary because it is the repo's primary delivery mechanism.
 
-### `.shared/skills/goal-execute/SKILL.md`
-This is the canonical workflow for implementing an approved goal from start through verification and reviewer packaging. It is necessary because goal-driven delivery is one of the repo's defining principles.
-
-### `.shared/skills/goal-plan/SKILL.md`
-This is the canonical workflow for producing a durable scoped goal before coding starts. It is necessary because the repo is designed to turn fuzzy requests into bounded, reviewable work.
-
-### `.shared/skills/llm-council/SKILL.md`
-This is the canonical workflow for pressure-testing a decision with multiple lenses before locking a plan. It is necessary because tradeoff quality matters more when a template is meant to guide many future projects.
-
-### `.shared/skills/minimal-change/SKILL.md`
-This is the canonical workflow bias toward the smallest safe change that solves the actual problem. It is necessary because minimal-change discipline is a core safeguard against template and project sprawl.
-
-### `.shared/skills/project-onboarding/SKILL.md`
-This is the canonical workflow for adapting the scaffold into a specific real project. It is necessary because project adoption has repeatable setup, tailoring, and governance decisions.
-
-### `.shared/skills/resource-onboarding/SKILL.md`
-This is the canonical workflow for onboarding a new contributor or agent into an existing adopted project. It is necessary because understanding a live system requires a guided entry path.
-
-### `.shared/skills/review-ready/SKILL.md`
-This is the canonical workflow for deciding when work is packaged well enough for review. It is necessary because the scaffold treats handoff and review gates as part of delivery quality.
-
-### `.shared/skills/story-plan/SKILL.md`
-This is the canonical workflow for turning a goal or request into story-and-task structure. It is necessary because some teams need more delivery granularity than a single goal artifact provides.
-
-### `.shared/skills/task-implement/SKILL.md`
-This is the canonical workflow for executing one scoped task cleanly. It is necessary because the scaffold supports focused implementation loops in addition to end-to-end goal execution.
-
-### `.shared/skills/update/SKILL.md`
-This is the canonical workflow for project, sprint, story, or task status updates. It is necessary because repeatable reporting reduces ambiguity and handoff friction.
+### `.shared/skills/project-implementation/SKILL.md`
+This is the canonical project bootstrap pipeline: brief to council-approved charter and stack, scaffolded repo, milestones and stories ready for feature-implementation, architecture docs, eval bench, external systems, tracking, and a scaffold PR. It is necessary because project setup is repeatable work that should produce a consistent, immediately usable repo.
 
 ## .shared Scripts
 
@@ -128,14 +116,20 @@ This defines how the scaffold expects ADRs to be used and maintained. It is nece
 ### `.shared/standards/documentation-hygiene.md`
 This defines the durable expectations for keeping documentation trustworthy and current. It is necessary because the repo treats docs as first-class operational artifacts.
 
+### `.shared/standards/github-ssh-setup.md`
+This documents the repeatable workflow for SSH-based GitHub authentication and verified SSH commit signing. It is necessary because contributor machine setup is durable shared procedure, not onboarding philosophy, so it lives with the standards instead of inflating `ONBOARDING.md`.
+
 ### `.shared/standards/hooks-and-ci-policy.md`
 This explains the boundary between advisory local hooks and harder enforcement surfaces like CI or permissions. It is necessary because the scaffold wants safety controls without pretending local hooks are sufficient governance.
 
 ### `.shared/standards/model-and-context-efficiency.md`
 This describes how to choose proportional artifact and model usage when working in the repo. It is necessary because an AI-first scaffold benefits from explicit efficiency norms, not just code norms.
 
+### `.shared/standards/council-personas.md`
+This defines the ten persona charters (five per pipeline council) the `council-reviewer` agent runs under, plus the verdict rules. It is necessary because the personas are shared behavior that must stay identical across providers and pipelines.
+
 ### `.shared/standards/planning-artifact-naming.md`
-This defines the naming conventions for goals, stories, tasks, and reviews. It is necessary because planning artifacts are only reusable and searchable when their structure stays predictable.
+This defines the naming conventions for milestones, stories, tasks, deliverables, and reviews. It is necessary because planning artifacts are only reusable and searchable when their structure stays predictable.
 
 ### `.shared/standards/templates/adr-template.md`
 This gives teams a consistent structure for accepted architecture decisions. It is necessary because template-backed ADRs are easier to review, compare, and maintain over time.
@@ -143,11 +137,14 @@ This gives teams a consistent structure for accepted architecture decisions. It 
 ### `.shared/standards/templates/commit-message-template.txt`
 This gives delivery work a shared commit-message shape that reflects the repo's planning-oriented workflow. It is necessary because consistent commit framing makes history easier to scan and tie back to scoped work.
 
-### `.shared/standards/templates/doc-hygiene-report-template.md`
-This gives doc-hygiene review output a stable, reusable format. It is necessary because documentation review becomes more actionable when the findings are reported consistently.
+### `.shared/standards/templates/deliverable-template.md`
+This gives story outcome records a stable shape: what shipped, eval results, what remains open, and follow-ups. It is necessary because pipeline commits and PRs point at deliverable docs as their evidence trail.
 
-### `.shared/standards/templates/goal-plan-template.md`
-This gives goal-planning work a reusable shape with scope, acceptance, and execution guidance. It is necessary because the repo depends on goal artifacts being complete enough to drive implementation.
+### `.shared/standards/templates/milestone-template.md`
+This gives milestone planning a small standard shape with exit criteria and review gates. It is necessary because project-implementation produces milestones that other pipelines and humans must read consistently.
+
+### `.shared/standards/templates/project-charter-template.md`
+This gives project charters a standard shape covering outcomes, constraints, stack with costs, eval bench, and council results. It is necessary because the charter is the user-approved contract that drives the whole project pipeline.
 
 ### `.shared/standards/templates/pr-template.md`
 This provides a provider-neutral PR narrative template aligned to the scaffold's handoff expectations. It is necessary because review quality improves when outcomes, verification, and risks are always surfaced.
@@ -183,67 +180,13 @@ This provides a minimal example for a common database-connection pattern that ad
 
 ## .agents Agent Adapters
 
-### `.agents/agents/code-reviewer.md`
-This adapter makes the correctness-and-regression review role easy to invoke from Codex-style sessions. It is necessary because the scaffold explicitly separates implementation from independent behavior review.
-
-### `.agents/agents/complexity-reviewer.md`
-This adapter exposes the simplification reviewer as a distinct role instead of folding complexity concerns into generic review. It is necessary because the scaffold wants unnecessary structure challenged by a dedicated lens.
-
-### `.agents/agents/doc-hygiene.md`
-This adapter exposes documentation drift review as a first-class pass. It is necessary because the repo treats docs as operational artifacts that need explicit maintenance, not passive leftovers.
-
-### `.agents/agents/planner.md`
-This adapter exposes a read-only planning role that can turn requests into bounded, reviewable work. It is necessary because the scaffold is intentionally goal-first rather than ad hoc.
-
-### `.agents/agents/repo-governor.md`
-This adapter provides a governance-focused lens for changes that affect repo structure, policy, or workflow boundaries. It is necessary because template repos need help guarding against quiet sprawl.
-
-### `.agents/agents/test-strategist.md`
-This adapter exposes a verification-planning role for cases where the right test shape is not obvious. It is necessary because the scaffold prefers deliberate verification over incidental testing.
-
-### `.agents/agents/update-reporter.md`
-This adapter provides a dedicated reporting role for concise delivery updates. It is necessary because the repo wants status communication to be structured and reusable instead of improvised each time.
+### `.agents/agents/*.md`
+One thin Codex-facing adapter exists per shared agent spec (`code-reviewer`, `complexity-reviewer`, `council-reviewer`, `council-synthesizer`, `db-verifier`, `doc-curator`, `frontend-verifier`, `implementer`, `release-scribe`, `test-engineer`). Each states when to use the role, points to `AGENTS.md` and the canonical spec, and adds only Codex runtime notes. They are necessary because Codex sessions need a discoverable role surface without duplicating the shared specs.
 
 ## .agents Skill Adapters
 
-### `.agents/skills/adr.md`
-This adapter points Codex to the canonical ADR workflow when a change introduces or updates an architectural decision. It is necessary because architecture decisions need a durable path instead of being buried in implementation chatter.
-
-### `.agents/skills/architecture-decision-check.md`
-This adapter helps decide whether a change is big enough to deserve an ADR. It is necessary because teams often either over-create ADRs or skip them entirely without a lightweight checkpoint.
-
-### `.agents/skills/doc-sync.md`
-This adapter routes documentation-maintenance work to the shared doc-sync skill. It is necessary because the scaffold treats documentation updates as part of delivery rather than optional cleanup.
-
-### `.agents/skills/goal-execute.md`
-This adapter exposes the full goal execution workflow for Codex sessions. It is necessary because the scaffold's primary delivery loop is built around executing approved goals cleanly and consistently.
-
-### `.agents/skills/goal-plan.md`
-This adapter exposes the workflow for turning a request into a bounded goal artifact before implementation starts. It is necessary because the repo is explicitly designed around scoped planning-first delivery.
-
-### `.agents/skills/llm-council.md`
-This adapter exposes the structured tradeoff-pressure-testing workflow. It is necessary because some decisions benefit from deliberate disagreement before the plan hardens.
-
-### `.agents/skills/minimal-change.md`
-This adapter exposes the default bias toward small, reversible changes. It is necessary because the scaffold treats scope discipline as a core engineering control, not just a style preference.
-
-### `.agents/skills/project-onboarding.md`
-This adapter exposes the workflow for adopting the scaffold into a new real project. It is necessary because template adoption has its own repeatable setup tasks and decisions.
-
-### `.agents/skills/resource-onboarding.md`
-This adapter exposes the workflow for onboarding a contributor or agent into an already-adopted project. It is necessary because joining an existing codebase is a different problem from adopting the template itself.
-
-### `.agents/skills/review-ready.md`
-This adapter exposes the final packaging workflow for a change that is ready for review and handoff. It is necessary because the repo wants review readiness to be explicit and standardized.
-
-### `.agents/skills/story-plan.md`
-This adapter exposes the workflow for story-and-task decomposition with acceptance criteria and verification thinking. It is necessary because the scaffold supports story-sized delivery, not just loose goals.
-
-### `.agents/skills/task-implement.md`
-This adapter exposes the focused execution workflow for a single scoped task. It is necessary because many real changes are smaller than full-goal execution but still benefit from structure.
-
-### `.agents/skills/update.md`
-This adapter exposes the lightweight status-update workflow. It is necessary because the scaffold wants reporting artifacts to be consistent, concise, and durable when needed.
+### `.agents/skills/*/SKILL.md`
+One Codex skill exists per shared skill (`adr`, `bugfix-remediation`, `feature-implementation`, `project-implementation`), in the `<name>/SKILL.md` shape with `name`/`description` frontmatter required by the open Agent Skills standard. Codex discovers `.agents/skills/` at the repo root automatically, making the pipelines invocable from the skills selector and by implicit matching. Each points to `AGENTS.md` and the canonical SKILL.md rather than duplicating the pipeline body.
 
 ## .agents Overview
 
@@ -252,67 +195,13 @@ This explains why the Codex/provider-neutral adapter layer exists and what it sh
 
 ## .claude Agent Adapters
 
-### `.claude/agents/code-reviewer.md`
-This adapter makes the correctness-and-regression review role easy to invoke from Codex-style sessions. It is necessary because the scaffold explicitly separates implementation from independent behavior review.
-
-### `.claude/agents/complexity-reviewer.md`
-This adapter exposes the simplification reviewer as a distinct role instead of folding complexity concerns into generic review. It is necessary because the scaffold wants unnecessary structure challenged by a dedicated lens.
-
-### `.claude/agents/doc-hygiene.md`
-This adapter exposes documentation drift review as a first-class pass. It is necessary because the repo treats docs as operational artifacts that need explicit maintenance, not passive leftovers.
-
-### `.claude/agents/planner.md`
-This adapter exposes a read-only planning role that can turn requests into bounded, reviewable work. It is necessary because the scaffold is intentionally goal-first rather than ad hoc.
-
-### `.claude/agents/repo-governor.md`
-This adapter provides a governance-focused lens for changes that affect repo structure, policy, or workflow boundaries. It is necessary because template repos need help guarding against quiet sprawl.
-
-### `.claude/agents/test-strategist.md`
-This adapter exposes a verification-planning role for cases where the right test shape is not obvious. It is necessary because the scaffold prefers deliberate verification over incidental testing.
-
-### `.claude/agents/update-reporter.md`
-This adapter provides a dedicated reporting role for concise delivery updates. It is necessary because the repo wants status communication to be structured and reusable instead of improvised each time.
+### `.claude/agents/*.md`
+One thin Claude subagent definition exists per shared agent spec (same ten roles as `.agents/agents/`). Each carries the runtime frontmatter that matters on Claude Code — `tools` scoped to the role's boundary and `model` per the spec's recommendation — and points to `AGENTS.md` and the canonical spec. They are necessary because per-role model switching and tool boundaries are enforced through this frontmatter.
 
 ## .claude Skill Adapters
 
-### `.claude/skills/adr/SKILL.md`
-This adapter points Codex to the canonical ADR workflow when a change introduces or updates an architectural decision. It is necessary because architecture decisions need a durable path instead of being buried in implementation chatter.
-
-### `.claude/skills/architecture-decision-check/SKILL.md`
-This adapter helps decide whether a change is big enough to deserve an ADR. It is necessary because teams often either over-create ADRs or skip them entirely without a lightweight checkpoint.
-
-### `.claude/skills/doc-sync/SKILL.md`
-This adapter routes documentation-maintenance work to the shared doc-sync skill. It is necessary because the scaffold treats documentation updates as part of delivery rather than optional cleanup.
-
-### `.claude/skills/goal-execute/SKILL.md`
-This adapter exposes the full goal execution workflow for Codex sessions. It is necessary because the scaffold's primary delivery loop is built around executing approved goals cleanly and consistently.
-
-### `.claude/skills/goal-plan/SKILL.md`
-This adapter exposes the workflow for turning a request into a bounded goal artifact before implementation starts. It is necessary because the repo is explicitly designed around scoped planning-first delivery.
-
-### `.claude/skills/llm-council/SKILL.md`
-This adapter exposes the structured tradeoff-pressure-testing workflow. It is necessary because some decisions benefit from deliberate disagreement before the plan hardens.
-
-### `.claude/skills/minimal-change/SKILL.md`
-This adapter exposes the default bias toward small, reversible changes. It is necessary because the scaffold treats scope discipline as a core engineering control, not just a style preference.
-
-### `.claude/skills/project-onboarding/SKILL.md`
-This adapter exposes the workflow for adopting the scaffold into a new real project. It is necessary because template adoption has its own repeatable setup tasks and decisions.
-
-### `.claude/skills/resource-onboarding/SKILL.md`
-This adapter exposes the workflow for onboarding a contributor or agent into an already-adopted project. It is necessary because joining an existing codebase is a different problem from adopting the template itself.
-
-### `.claude/skills/review-ready/SKILL.md`
-This adapter exposes the final packaging workflow for a change that is ready for review and handoff. It is necessary because the repo wants review readiness to be explicit and standardized.
-
-### `.claude/skills/story-plan/SKILL.md`
-This adapter exposes the workflow for story-and-task decomposition with acceptance criteria and verification thinking. It is necessary because the scaffold supports story-sized delivery, not just loose goals.
-
-### `.claude/skills/task-implement/SKILL.md`
-This adapter exposes the focused execution workflow for a single scoped task. It is necessary because many real changes are smaller than full-goal execution but still benefit from structure.
-
-### `.claude/skills/update/SKILL.md`
-This adapter exposes the lightweight status-update workflow. It is necessary because the scaffold wants reporting artifacts to be consistent, concise, and durable when needed.
+### `.claude/skills/*/SKILL.md`
+One thin Claude skill adapter exists per shared skill, making the pipelines invocable as `/feature-implementation`, `/project-implementation`, `/bugfix-remediation`, and `/adr`. Each points to `AGENTS.md` and the canonical SKILL.md and instructs stage-by-stage execution through the `.claude/agents/` roles. They are necessary because slash-command invocation is the intended user entry point on Claude Code.
 
 ## .claude Runtime Files
 
@@ -350,9 +239,6 @@ This is the machine-readable onboarding and automation-preference surface for an
 ### `planning/ado_config.md`
 This is the optional repo-side contract for mirroring planning artifacts into Azure DevOps work items. It is necessary because ADO sync behavior needs explicit configuration if a team chooses to use it.
 
-### `planning/goals/README.md`
-This explains the purpose and minimum contents of durable goal artifacts. It is necessary because the repo's planning-first workflow depends on contributors knowing what a usable goal plan looks like.
-
 ### `planning/milestones/README.md`
 This explains how milestone, sprint, story, and task planning should be organized in the repo. It is necessary because structured delivery planning only scales when the artifact layout is predictable.
 
@@ -364,24 +250,6 @@ This explains when and how durable review artifacts should live under planning. 
 
 ### `planning/scripts/ado_update.py`
 This is the executable backbone of the optional Azure DevOps mirror workflow. It is necessary because the scaffold offers a real planning integration, not just documentation about one.
-
-### `planning/standards/collaborator_update.md`
-This gives contributor- or workstream-specific updates a lightweight repeatable structure. It is necessary because concise status reporting is more useful when readers know where to look for the same information each time.
-
-### `planning/standards/project_health.md`
-This gives project-health reporting a lightweight standard shape. It is necessary because leadership-style updates need to be scannable and comparable over time.
-
-### `planning/standards/sprint_review.md`
-This gives sprint-level review output a reusable structure. It is necessary because recurring cadence artifacts are easier to maintain when they are templated.
-
-### `planning/standards/standup_review.md`
-This gives standup-style updates a durable but very lightweight format. It is necessary because not every update deserves a full story artifact, but repeated status still benefits from structure.
-
-### `planning/standards/story_update.md`
-This gives branch- or story-sized delivery updates a reusable structure. It is necessary because story work is the repo's default delivery unit and needs a clear reporting shape.
-
-### `planning/standards/task_update.md`
-This gives task-level progress updates a standard shape. It is necessary because even small work items are easier to hand off when their current state is reported consistently.
 
 ## Rules Surface
 

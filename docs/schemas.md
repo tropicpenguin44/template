@@ -1,4 +1,4 @@
-﻿# Schemas
+# Schemas
 
 Use this document for durable data contracts owned by the project.
 

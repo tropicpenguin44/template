@@ -53,6 +53,11 @@ Use these categories when they help:
 - `shrink`: same behavior, smaller implementation
 - `yagni`: speculative flexibility with no present need
 
+## Model Recommendation
+
+- Claude Code: `sonnet`
+- Codex: `gpt-5.4`, reasoning `medium`
+
 ## Non-Goals
 
 - reporting correctness bugs that are unrelated to complexity

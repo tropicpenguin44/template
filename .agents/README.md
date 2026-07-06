@@ -10,8 +10,8 @@ This directory holds provider-neutral or Codex-friendly adapters that make the d
 
 ## Layout
 
-- [`skills/`](./skills/): wrappers for reusable workflows a primary agent can apply directly.
-- [`agents/`](./agents/): wrappers for role-oriented review or hygiene passes.
+- [`skills/`](./skills/): Codex skills (`<name>/SKILL.md` per the open Agent Skills standard). Codex discovers these from the repo root automatically, so the pipelines are invocable from the Codex skills selector (`/skills` or `$name`) and by implicit matching.
+- [`agents/`](./agents/): role charters the pipelines dispatch (implementation, testing, reviews, verification, docs, delivery).
 
 ## Adapter Format
 
@@ -24,6 +24,4 @@ Each adapter should:
 
 The adapter should not duplicate the full workflow body from `.shared/`.
 
-Current wrappers include planning, implementation, review, documentation, architecture, concise status-update flows, and optional decision-pressure-testing via `llm-council`.
-
-The scaffold also supports paired execution and review behaviors. For example, `minimal-change` can drive a lean implementation pass while `complexity-reviewer` provides a dedicated simplification review separate from the normal correctness-oriented `code-reviewer`.
+Current wrappers cover the three delivery pipelines (`feature-implementation`, `project-implementation`, `bugfix-remediation`), the `adr` skill, and the role agents those pipelines dispatch (implementation, testing, reviews, verification, docs, and delivery). See [pipeline-howto.md](../pipeline-howto.md) for how the pipelines run and which model each role should use.

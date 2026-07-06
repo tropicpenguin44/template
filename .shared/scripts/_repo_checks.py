@@ -22,11 +22,14 @@ def normalize_text(text: str) -> str:
     return " ".join(text.lower().split())
 
 
+SKIPPED_DIRS = {".git", "__pycache__", ".venv", "venv", "node_modules"}
+
+
 def iter_markdown_files(root: Path = REPO_ROOT) -> list[Path]:
     return sorted(
         path
         for path in root.rglob("*.md")
-        if ".git" not in path.parts and "__pycache__" not in path.parts
+        if not SKIPPED_DIRS.intersection(path.parts)
     )
 
 

@@ -1,0 +1,10 @@
+# Normalize line endings so the scaffold behaves the same on every machine.
+# Keep text files LF in the repository; editors may still display CRLF locally.
+* text=auto
+
+*.py text
+*.md text
+*.txt text
+*.ini text
+*.yml text
+*.yaml text

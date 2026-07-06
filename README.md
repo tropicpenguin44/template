@@ -16,16 +16,16 @@ This repo is not an application. It is a clean starting point for a real project
 
 1. Read [ONBOARDING.md](./ONBOARDING.md).
 2. Read [AGENTS.md](./AGENTS.md) for the shared operating contract.
-3. Fill in the adopted-project placeholders under [`docs/`](./docs/) and [`planning/`](./planning/).
-4. Decide whether the project will use the optional Azure DevOps work-item mirror in [`planning/ado_config.md`](./planning/ado_config.md).
-5. Tailor the tracked `src/` skeleton to the actual project package and runtime shape.
-6. Copy optional starter scaffolds from [`.shared/templates/`](./.shared/templates/) only when the adopted project actually needs them.
-   Current starter areas include Python connector and API-call patterns.
+3. Read [pipeline-howto.md](./pipeline-howto.md) — the three delivery pipelines (`/project-implementation`, `/feature-implementation`, `/bugfix-remediation`) are how work gets done in adopted repos.
+4. For a new project, run `/project-implementation` with your brief; it scaffolds the repo, fills the placeholders under [`docs/`](./docs/) and [`planning/`](./planning/), and sets up the optional Azure DevOps mirror ([`planning/ado_config.md`](./planning/ado_config.md)).
+5. Copy optional starter scaffolds from [`.shared/templates/`](./.shared/templates/) only when the adopted project actually needs them.
 
 ## Canonical Structure
 
 - `AGENTS.md`
   Repo-wide workflow, safety, and output rules.
+- `pipeline-howto.md`
+  Operator's guide to the three delivery pipelines, their stages, user gates, and per-role model matrix.
 - `ONBOARDING.md`
   Human-readable guide for planning, implementation, handoff, and hosting choices.
 - `.shared/`
@@ -45,6 +45,16 @@ This repo is not an application. It is a clean starting point for a real project
 - `tests/`
   Automated tests plus conventions for sanitized test data and ephemeral output.
 
+## Setup
+
+The health-check scripts run on a plain Python 3.10+ install. The ADO planning tooling and the test suite need the dependencies in `requirements.txt`:
+
+```powershell
+py -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+```
+
 ## Local Validation
 
 Run these from the repo root after changing scaffold docs, shared workflows, or adapters:
@@ -52,12 +62,13 @@ Run these from the repo root after changing scaffold docs, shared workflows, or 
 ```powershell
 py -B .shared/scripts/repo_health.py
 py -B .shared/scripts/doc_sync_check.py
-py planning/scripts/ado_update.py validate
+py -B -m pytest
 ```
 
-If the adopted project uses the Azure DevOps mirror workflow, also run:
+If the adopted project uses the optional Azure DevOps mirror workflow, also run:
 
 ```powershell
+py planning/scripts/ado_update.py validate
 py planning/scripts/ado_update.py plan
 ```
 

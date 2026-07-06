@@ -61,11 +61,23 @@ ADO Display Key: `US-1.1`
 
 If a criterion requires a document, planning deliverable, runbook, inventory, review artifact, or other written output, name the exact expected path in that criterion.
 
+## Eval Plan
+
+- What proves the outcome (benchmark, measurable target, or concrete deliverable path) per criterion:
+- Commands or steps to run the evals:
+
 ## Verification Plan
 
 - Targeted checks:
 - Broader checks if shared behavior changes:
 - Manual validation:
+
+## Council Review
+
+- Round count:
+- Final synthesis:
+- Objections accepted into the plan:
+- Objections rejected, with reason:
 
 ## Deliverables
 

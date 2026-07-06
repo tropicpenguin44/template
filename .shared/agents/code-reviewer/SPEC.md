@@ -50,6 +50,11 @@ Do not use this agent as a substitute for implementing the missing change.
 - style-only commentary without meaningful impact
 - exhaustive narration of every inspected file
 
+## Model Recommendation
+
+- Claude Code: `sonnet`
+- Codex: `gpt-5.4`, reasoning `high`
+
 ## Stop Conditions
 
 Stop when reviewers can clearly see whether the change is safe, what is blocking, and what still needs verification.

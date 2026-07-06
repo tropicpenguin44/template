@@ -1,4 +1,4 @@
-﻿from __future__ import annotations
+from __future__ import annotations
 
 import difflib
 import os
@@ -15,9 +15,10 @@ from _repo_checks import REPO_ROOT, Reporter, normalize_text, read_text, repo_re
 REQUIRED_TEMPLATE_FILES = [
     ".shared/standards/templates/adr-template.md",
     ".shared/standards/templates/commit-message-template.txt",
-    ".shared/standards/templates/doc-hygiene-report-template.md",
-    ".shared/standards/templates/goal-plan-template.md",
+    ".shared/standards/templates/deliverable-template.md",
+    ".shared/standards/templates/milestone-template.md",
     ".shared/standards/templates/pr-template.md",
+    ".shared/standards/templates/project-charter-template.md",
     ".shared/standards/templates/review-report-template.md",
     ".shared/standards/templates/story-plan-template.md",
     ".shared/standards/templates/task-spec-template.md",
@@ -28,6 +29,8 @@ REQUIRED_CORE_DOCS = [
     "CLAUDE.md",
     "README.md",
     "ONBOARDING.md",
+    "pipeline-howto.md",
+    ".shared/standards/council-personas.md",
     ".github/pull_request_template.md",
     ".shared/scripts/_repo_checks.py",
     "docs/document_authority.md",
@@ -76,11 +79,11 @@ def check_wrapper_coverage(reporter: Reporter) -> None:
                 repo_relative(shared_skills[name]),
                 f"missing Claude skill wrapper at .claude/skills/{name}/SKILL.md",
             )
-        codex_wrapper = REPO_ROOT / ".agents/skills" / f"{name}.md"
+        codex_wrapper = REPO_ROOT / ".agents/skills" / name / "SKILL.md"
         if not codex_wrapper.exists():
             reporter.suggest(
                 repo_relative(shared_skills[name]),
-                f"missing Codex/provider-neutral skill wrapper at .agents/skills/{name}.md",
+                f"missing Codex skill wrapper at .agents/skills/{name}/SKILL.md",
             )
 
     for name in sorted(shared_agents):
@@ -153,11 +156,22 @@ def check_adr_index(reporter: Reporter) -> None:
         reporter.error(repo_relative(existing_index), f"ADR index is missing an entry for {missing}")
 
 
+IGNORED_ENV_DIRS = {".venv", "venv", "node_modules", ".git"}
+
+
+def in_ignored_env(path: Path) -> bool:
+    return any(part in IGNORED_ENV_DIRS for part in path.parts)
+
+
 def check_generated_artifacts(reporter: Reporter) -> None:
     for pycache_dir in REPO_ROOT.rglob("__pycache__"):
+        if in_ignored_env(pycache_dir.relative_to(REPO_ROOT)):
+            continue
         reporter.error(pycache_dir, "generated Python cache directory should not be committed")
 
     for compiled in REPO_ROOT.rglob("*.pyc*"):
+        if in_ignored_env(compiled.relative_to(REPO_ROOT)):
+            continue
         reporter.error(compiled, "generated Python bytecode should not be committed")
 
     test_outputs_dir = REPO_ROOT / "tests" / "test_outputs"
@@ -184,7 +198,7 @@ def iter_wrapper_pairs() -> list[tuple[Path, Path]]:
         name = canonical.parent.name
         for wrapper in [
             REPO_ROOT / ".claude/skills" / name / "SKILL.md",
-            REPO_ROOT / ".agents/skills" / f"{name}.md",
+            REPO_ROOT / ".agents/skills" / name / "SKILL.md",
         ]:
             if wrapper.exists():
                 pairs.append((wrapper, canonical))

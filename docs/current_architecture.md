@@ -1,4 +1,4 @@
-﻿# Current Architecture
+# Current Architecture
 
 Use this document to describe the implemented system as it exists today.
 

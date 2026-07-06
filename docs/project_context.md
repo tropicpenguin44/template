@@ -1,4 +1,4 @@
-﻿# Project Context
+# Project Context
 
 Use this document to explain what the project does, who it serves, and which domain concepts matter.
 

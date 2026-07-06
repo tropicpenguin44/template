@@ -1,14 +1,7 @@
 ---
 name: adr
 description: Create or update an Architecture Decision Record when a change introduces or alters a meaningful architectural decision.
-allowed-tools:
-  - Read
-  - Glob
-  - Grep
-  - LS
-  - Edit
-  - MultiEdit
-  - Write
+allowed-tools: Read, Glob, Grep, Edit, Write, Bash
 ---
 
 # Claude Skill: `adr`

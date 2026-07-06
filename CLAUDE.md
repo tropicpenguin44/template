@@ -1,5 +1,5 @@
 # CLAUDE.md
 
-Claude should treat [AGENTS.md](/c:/Dev/bsg-standard/AGENTS.md) as the canonical project instruction file for this repository.
+[AGENTS.md](./AGENTS.md) is the canonical instruction contract for this repository.
 
-Claude-specific wrappers, commands, hooks, and adapters should stay under `.claude/` and should add only the minimum runtime detail needed beyond the shared root contract.
+The delivery pipelines are invoked as skills: `/feature-implementation`, `/project-implementation`, `/bugfix-remediation` (see [pipeline-howto.md](./pipeline-howto.md)). Subagents under `.claude/agents/` carry per-role model configuration — dispatch pipeline stages through them rather than doing role work inline.

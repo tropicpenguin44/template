@@ -1,4 +1,4 @@
-﻿<type>: <short summary>
+<type>: <short summary>
 
 Goal:
 

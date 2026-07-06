@@ -18,7 +18,6 @@ Define the canonical naming scheme for planning, ADR, and review artifacts so ID
 - Review report groups: `RR-0001-{stub}/`
 - Review report group summary: `RR-0001-{stub}/RR-0001-{stub}.md`
 - Review tasks inside a review group: `RR-0001-{stub}/RT-0001.1-{stub}.md`
-- Goal plans: `planning/goals/G-0001-{stub}.md`
 
 ## Numbering Rules
 
@@ -31,7 +30,6 @@ Define the canonical naming scheme for planning, ADR, and review artifacts so ID
 - ADRs use a repo-wide zero-padded sequence: `ADR-0001`, `ADR-0002`.
 - Review report groups use a repo-wide zero-padded sequence: `RR-0001`, `RR-0002`.
 - Review tasks are scoped to a review report group: `RT-0001.1`, `RT-0001.2`.
-- Goal plans use a repo-wide zero-padded sequence: `G-0001`, `G-0002`.
 - Within a given parent, child numbering starts at `1` and increments sequentially.
 
 ## ADO Display Key Mapping

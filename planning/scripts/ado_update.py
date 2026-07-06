@@ -1,4 +1,4 @@
-﻿"""
+"""
 Repository-first Azure DevOps sync for story and task planning artifacts.
 
 This script treats markdown planning files as the source of truth and mirrors

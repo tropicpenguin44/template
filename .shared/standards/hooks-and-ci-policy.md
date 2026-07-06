@@ -1,4 +1,4 @@
-﻿# Hooks And CI Policy
+# Hooks And CI Policy
 
 ## Purpose
 
